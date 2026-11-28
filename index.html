@@ -964,10 +964,10 @@ function buildSchedule() {
 
     if (dowIdx === 0) {
       const cfg = [
-        { sets: 3, push: 8, plank: 20, leg: 8, rest: 60 },
-        { sets: 3, push: 10, plank: 25, leg: 10, rest: 55 },
-        { sets: 4, push: 10, plank: 30, leg: 12, rest: 50 },
-        { sets: 4, push: 12, plank: 35, leg: 12, rest: 45 }
+        { sets: 3, push: 8, plank: 20, leg: 8, rest: 45 },
+        { sets: 3, push: 10, plank: 25, leg: 10, rest: 40 },
+        { sets: 3, push: 12, plank: 30, leg: 12, rest: 40 },
+        { sets: 3, push: 14, plank: 35, leg: 12, rest: 35 }
       ][week - 1];
       days.push({
         day: d, week, dow, type: 'train',
@@ -976,15 +976,15 @@ function buildSchedule() {
         items: [
           { exId: 'incline_pushup', sets: cfg.sets, target: cfg.push, unit: 'l\u1ea7n', rest: cfg.rest },
           { exId: 'plank', sets: cfg.sets, target: cfg.plank, unit: 'gi\u00e2y', rest: cfg.rest },
-          { exId: 'leg_raises', sets: week >= 4 ? 4 : 3, target: cfg.leg, unit: 'l\u1ea7n', rest: cfg.rest }
+          { exId: 'leg_raises', sets: 3, target: cfg.leg, unit: 'l\u1ea7n', rest: cfg.rest }
         ]
       });
     } else if (dowIdx === 1) {
       const cfg = [
-        { sets: 3, sq: 10, glute: 12, bird: 8, rest: 60 },
-        { sets: 3, sq: 12, glute: 15, bird: 10, rest: 55 },
-        { sets: 4, sq: 12, glute: 15, bird: 12, rest: 50 },
-        { sets: 4, sq: 15, glute: 18, bird: 12, rest: 45 }
+        { sets: 3, sq: 10, glute: 12, bird: 6, rest: 45 },
+        { sets: 3, sq: 12, glute: 12, bird: 6, rest: 40 },
+        { sets: 3, sq: 12, glute: 12, bird: 6, rest: 40 },
+        { sets: 3, sq: 12, glute: 15, bird: 6, rest: 35 }
       ][week - 1];
       days.push({
         day: d, week, dow, type: 'train',
@@ -993,7 +993,7 @@ function buildSchedule() {
         items: [
           { exId: 'squats', sets: cfg.sets, target: cfg.sq, unit: 'l\u1ea7n', rest: cfg.rest },
           { exId: 'glute_bridges', sets: cfg.sets, target: cfg.glute, unit: 'l\u1ea7n', rest: cfg.rest },
-          { exId: 'bird_dogs', sets: week >= 4 ? 4 : 3, target: cfg.bird, unit: 'l\u1ea7n/b\u00ean', rest: cfg.rest }
+          { exId: 'bird_dogs', sets: 3, target: cfg.bird, unit: 'l\u1ea7n/b\u00ean', rest: cfg.rest }
         ]
       });
     } else if (dowIdx === 2) {
@@ -1005,10 +1005,10 @@ function buildSchedule() {
       });
     } else if (dowIdx === 3) {
       const cfg = [
-        { sets: 3, jack: 25, mc: 20, fl: 20, rest: 55 },
-        { sets: 3, jack: 30, mc: 25, fl: 25, rest: 50 },
-        { sets: 4, jack: 30, mc: 30, fl: 30, rest: 45 },
-        { sets: 4, jack: 40, mc: 35, fl: 30, rest: 45 }
+        { sets: 3, jack: 25, mc: 20, fl: 20, rest: 45 },
+        { sets: 3, jack: 30, mc: 25, fl: 25, rest: 40 },
+        { sets: 3, jack: 30, mc: 30, fl: 25, rest: 40 },
+        { sets: 3, jack: 35, mc: 30, fl: 30, rest: 35 }
       ][week - 1];
       days.push({
         day: d, week, dow, type: 'train',
@@ -1022,10 +1022,10 @@ function buildSchedule() {
       });
     } else if (dowIdx === 4) {
       const cfg = [
-        { sets: 3, push: 8, lunge: 8, side: 15, rest: 60 },
-        { sets: 3, push: 10, lunge: 10, side: 20, rest: 55 },
-        { sets: 4, push: 10, lunge: 12, side: 25, rest: 50 },
-        { sets: 4, push: 12, lunge: 12, side: 30, rest: 45 }
+        { sets: 3, push: 8, lunge: 8, side: 15, rest: 45 },
+        { sets: 3, push: 10, lunge: 8, side: 20, rest: 40 },
+        { sets: 3, push: 10, lunge: 10, side: 20, rest: 40 },
+        { sets: 3, push: 10, lunge: 10, side: 20, rest: 35 }
       ][week - 1];
       days.push({
         day: d, week, dow, type: 'train',
@@ -1641,9 +1641,9 @@ function startWorkoutPlayer(dayNum) {
     mode: 'warmup', exId: 'jumping_jacks',
     badge: 'KH\u1edeI \u0110\u1ed8NG L\u00c0M N\u00d3NG KH\u1edaP',
     title: 'Xoay kh\u1edbp c\u1ed5 tay, vai, h\u00f4ng & n\u00e2ng g\u1ed1i nh\u1eb9',
-    sub: 'Chu\u1ea9n b\u1ecb d\u1ecbch kh\u1edbp trong 60 gi\u00e2y',
+    sub: 'Chu\u1ea9n b\u1ecb d\u1ecbch kh\u1edbp trong 45 gi\u00e2y',
     tip: 'Xoay tr\u00f2n nh\u1eb9 nh\u00e0ng t\u1eebng kh\u1edbp, h\u00edt s\u00e2u th\u1edf ch\u1eadm.',
-    duration: 60
+    duration: 45
   }];
 
   d.items.forEach((it, exIdx) => {
@@ -1660,7 +1660,7 @@ function startWorkoutPlayer(dayNum) {
       });
       if (!(exIdx === d.items.length - 1 && s === it.sets)) {
         const nextExId = (s < it.sets) ? it.exId : d.items[exIdx + 1].exId;
-        const restTime = (s < it.sets) ? it.rest : 75;
+        const restTime = (s < it.sets) ? it.rest : 45;
         queue.push({
           mode: 'rest', exId: nextExId,
           badge: 'NGH\u1ec8 PH\u1ee4C H\u1ed2I (' + restTime + ' GI\u00c2Y)',
