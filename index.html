@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Military 40+">
+<title>MILITARY FITNESS 40+ PRO</title>
+<style>
+  :root {
+    --bg-main: #090d16;
+    --bg-card: #111827;
+    --bg-card-hover: #1a2333;
+    --bg-panel: #0f172a;
+    --border: #1e293b;
+    --border-bright: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --accent-gold: #f59e0b;
+    --accent-gold-bg: rgba(245, 158, 11, 0.15);
+    --accent-emerald: #10b981;
+    --accent-emerald-bg: rgba(16, 185, 129, 0.15);
+    --accent-cyan: #38bdf8;
+    --accent-cyan-bg: rgba(56, 189, 248, 0.15);
+    --accent-coral: #ef4444;
+    --accent-coral-bg: rgba(239, 68, 68, 0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+   
+  header {
+    background: linear-gradient(180deg, #0f172a 0%, #090d16 100%);
+    border-bottom: 1px solid var(--border);
+    padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-badge {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: linear-gradient(135deg, #f59e0b, #b45309);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 16px; color: #090d16;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    flex-shrink: 0;
+  }
+  .brand-text h1 { font-size: 15.5px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; }
+  .brand-text p { font-size: 12px; color: var(--accent-gold); font-weight: 600; }
+
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .sync-pill {
+    background: var(--bg-card);
+    border: 1px solid var(--border-bright);
+    border-radius: 999px;
+    padding: 7px 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    min-height: 36px;
+  }
+
+  .sync-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent-emerald);
+    box-shadow: 0 0 8px var(--accent-emerald);
+  }
+  .sync-dot.syncing { background: var(--accent-gold); box-shadow: 0 0 8px var(--accent-gold); }
+  .sync-dot.error { background: var(--accent-coral); box-shadow: 0 0 8px var(--accent-coral); }
+
+  .btn-icon {
+    background: var(--bg-card);
+    border: 1px solid var(--border-bright);
+    color: var(--text-main);
+    border-radius: 10px;
+    padding: 8px 13px;
+    min-height: 40px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-icon:active { transform: scale(0.97); }
+
+   
+  .nav-bar {
+    max-width: 1280px;
+    margin: 14px auto 0;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .nav-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 12px;
+    padding: 12px 8px;
+    min-height: 46px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .nav-btn.active {
+    background: var(--accent-gold-bg);
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+  }
+
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+   
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .col-sim { order: 1; }
+  .col-plan { order: 2; }
+
+   
+  @media (max-width: 960px) and (orientation: portrait) {
+    .container { grid-template-columns: 1fr; }
+    .col-plan { order: 1; }
+    .col-sim { order: 2; }
+  }
+
+   
+  @media (max-width: 960px) and (orientation: landscape) {
+    .container {
+      grid-template-columns: 42% 58%;
+      gap: 12px;
+      padding: 10px 14px;
+    }
+    .col-sim { order: 1; }
+    .col-plan { order: 2; }
+    #anatomySvg { height: 195px !important; }
+    header { padding: 8px 14px; position: static; }
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+  }
+
+   
+  .stage-box {
+    position: relative;
+    background: radial-gradient(circle at 50% 45%, #162238 0%, #090d16 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 8px;
+  }
+
+  .stage-overlay-top {
+    position: absolute;
+    top: 10px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    pointer-events: none; z-index: 5; gap: 6px; flex-wrap: wrap;
+  }
+
+  .muscle-tag {
+    font-size: 11px; font-weight: 800; padding: 4px 10px;
+    border-radius: 999px; text-transform: uppercase;
+  }
+
+  .breath-pill {
+    font-size: 11px; font-weight: 800; padding: 4px 10px;
+    border-radius: 999px; background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--border-bright);
+  }
+
+  #anatomySvg { width: 100%; height: 255px; display: block; }
+
+  .stage-controls {
+    padding: 10px 14px;
+    background: var(--bg-panel);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .speed-group {
+    display: flex; background: var(--bg-main); padding: 3px;
+    border-radius: 9px; border: 1px solid var(--border);
+  }
+  .speed-btn {
+    background: transparent; border: none; color: var(--text-muted);
+    font-size: 12px; font-weight: 700; padding: 7px 11px; border-radius: 7px; cursor: pointer;
+    min-height: 36px;
+  }
+  .speed-btn.active { background: var(--accent-gold); color: #090d16; }
+
+  .ex-selector-wrap { padding: 12px 14px; }
+  .ex-selector-label {
+    font-size: 11.5px; font-weight: 700; color: var(--text-dim);
+    text-transform: uppercase; margin-bottom: 8px; display: block;
+  }
+  .ex-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ex-chip {
+    background: var(--bg-panel); border: 1px solid var(--border); color: var(--text-muted);
+    font-size: 12.5px; font-weight: 600; padding: 8px 11px; min-height: 38px;
+    border-radius: 9px; cursor: pointer;
+  }
+  .ex-chip.active {
+    background: var(--accent-gold-bg); border-color: var(--accent-gold);
+    color: var(--accent-gold); font-weight: 700;
+  }
+
+  .form-guide {
+    padding: 14px 16px 18px;
+    border-top: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.45);
+  }
+  .form-guide h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 4px; }
+  .form-sub { font-size: 12.5px; color: var(--accent-cyan); margin-bottom: 10px; font-weight: 600; }
+  .cue-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .cue-list li { font-size: 13px; color: var(--text-muted); padding-left: 16px; position: relative; }
+  .cue-list li::before { content: "\25B8"; position: absolute; left: 0; color: var(--accent-emerald); font-weight: bold; }
+
+  .joint-alert {
+    background: var(--accent-coral-bg); border: 1px solid rgba(239, 68, 68, 0.35);
+    border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #fca5a5;
+  }
+  .joint-alert strong { color: #f87171; display: block; font-size: 11px; text-transform: uppercase; margin-bottom: 2px; }
+
+   
+  .progress-banner {
+    padding: 15px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.08) 0%, rgba(16, 185, 129, 0.05) 100%);
+  }
+  .progress-info h2 { font-size: 16.5px; font-weight: 800; margin-bottom: 3px; }
+  .progress-info p { font-size: 12.5px; color: var(--text-muted); }
+
+  .suggest-bar {
+    padding: 11px 16px;
+    background: rgba(16, 185, 129, 0.08);
+    border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 13px;
+  }
+
+   
+  .week-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border); background: var(--bg-panel);
+  }
+  .week-tab {
+    background: transparent; border: none; border-bottom: 2px solid transparent;
+    padding: 12px 6px; min-height: 48px; color: var(--text-muted); font-size: 12.5px; font-weight: 700;
+    cursor: pointer; text-align: center;
+  }
+  .week-tab.active {
+    color: var(--accent-gold); border-bottom-color: var(--accent-gold);
+    background: rgba(245, 158, 11, 0.06);
+  }
+  .week-tab span { display: block; font-size: 10.5px; font-weight: 500; color: var(--text-dim); margin-top: 2px; }
+
+   
+  .days-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+    padding: 12px 14px; border-bottom: 1px solid var(--border);
+  }
+  @media (max-width: 640px) {
+    .days-grid {
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      gap: 8px;
+      padding: 12px 14px;
+    }
+    .day-tile {
+      flex: 0 0 68px;
+      scroll-snap-align: start;
+    }
+  }
+
+  .day-tile {
+    background: var(--bg-panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 6px; text-align: center; cursor: pointer; position: relative;
+    min-height: 68px;
+  }
+  .day-tile.selected {
+    border-color: var(--accent-gold); background: var(--accent-gold-bg);
+    box-shadow: 0 0 0 1px var(--accent-gold);
+  }
+  .day-tile.completed { border-color: rgba(16, 185, 129, 0.6); }
+  .day-tile.completed::after {
+    content: "\2713"; position: absolute; top: 4px; right: 6px;
+    font-size: 11px; font-weight: 900; color: var(--accent-emerald);
+  }
+  .day-dow { font-size: 10.5px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; }
+  .day-num { font-size: 16px; font-weight: 900; margin: 2px 0; }
+  .day-badge { font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+  .badge-train { background: var(--accent-cyan-bg); color: var(--accent-cyan); }
+  .badge-rest { background: rgba(100, 116, 139, 0.22); color: var(--text-muted); }
+  .badge-test { background: var(--accent-gold-bg); color: var(--accent-gold); }
+
+   
+  .day-detail { padding: 16px; }
+  .day-detail-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .day-detail-title h3 { font-size: 17px; font-weight: 800; }
+  .day-detail-title p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #090d16; border: none; border-radius: 12px; padding: 12px 18px; min-height: 44px;
+    font-size: 14px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+  }
+  .btn-success {
+    background: var(--accent-emerald-bg); border: 1px solid var(--accent-emerald);
+    color: var(--accent-emerald); border-radius: 12px; padding: 11px 16px; min-height: 44px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+
+  .workout-list { display: flex; flex-direction: column; gap: 10px; }
+  .workout-item {
+    background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 13px 15px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; cursor: pointer; min-height: 60px;
+  }
+  .workout-item.active-preview { border-color: var(--accent-gold); background: rgba(245, 158, 11, 0.07); }
+  .wi-left { display: flex; align-items: center; gap: 12px; }
+  .wi-num {
+    width: 28px; height: 28px; border-radius: 8px; background: var(--bg-card);
+    border: 1px solid var(--border-bright); display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; color: var(--accent-gold); flex-shrink: 0;
+  }
+  .wi-name { font-size: 14px; font-weight: 700; }
+  .wi-sub { font-size: 12px; color: var(--text-muted); }
+  .wi-right { text-align: right; flex-shrink: 0; }
+  .wi-target { font-size: 14px; font-weight: 800; color: var(--accent-emerald); }
+  .wi-rest { font-size: 11.5px; color: var(--text-dim); }
+
+   
+  .single-col { max-width: 920px; margin: 14px auto; padding: 0 16px; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+
+  .field-box { display: flex; flex-direction: column; gap: 6px; }
+  .field-box label { font-size: 13px; font-weight: 700; color: var(--text-muted); }
+  .field-input, .field-select {
+    background: var(--bg-panel); border: 1px solid var(--border-bright);
+    color: var(--text-main); border-radius: 10px; padding: 11px 13px; min-height: 44px;
+    font-size: 15px; font-weight: 600; width: 100%;
+  }
+
+   
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--bg-panel); color: var(--text-muted); font-weight: 800; text-transform: uppercase; font-size: 11.5px; }
+
+   
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(5, 8, 15, 0.96); z-index: 100;
+    display: none; align-items: center; justify-content: center;
+    padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .player-modal {
+    background: var(--bg-card); border: 1px solid var(--border-bright);
+    border-radius: 18px; width: 100%; max-width: 780px; max-height: 94vh;
+    overflow-y: auto; padding: 16px;
+  }
+
+  .player-progress-track {
+    width: 100%; height: 6px; background: var(--bg-panel);
+    border-radius: 999px; overflow: hidden; margin-bottom: 12px;
+  }
+  .player-progress-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #10b981);
+    transition: width 0.3s ease;
+  }
+
+  .player-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+
+   
+  @media (orientation: landscape) and (max-height: 540px) {
+    .player-modal { padding: 12px 16px; }
+    .player-body {
+      grid-template-columns: 46% 54%;
+      gap: 14px;
+    }
+    #playerSvg { height: 185px !important; }
+    .timer-display { font-size: 40px !important; margin: 4px 0 !important; }
+  }
+
+  #playerSvg { width: 100%; height: 225px; display: block; }
+  .timer-display {
+    font-size: 52px; font-weight: 900; font-variant-numeric: tabular-nums;
+    color: var(--accent-gold); margin: 8px 0; text-align: center; line-height: 1.05;
+  }
+  .btn-player {
+    border: none; border-radius: 12px; padding: 13px 18px; min-height: 46px;
+    font-size: 14px; font-weight: 800; cursor: pointer; min-width: 115px;
+  }
+
+   
+  .toast {
+    position: fixed; bottom: calc(18px + env(safe-area-inset-bottom)); right: 16px; left: 16px;
+    max-width: 420px; margin: 0 auto; background: #0f172a;
+    border: 1px solid var(--accent-emerald); color: var(--text-main);
+    padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.65); z-index: 200; text-align: center;
+    opacity: 0; transform: translateY(15px); transition: all 0.25s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">40+</div>
+      <div class="brand-text">
+        <h1>MILITARY FITNESS 40+ PRO</h1>
+        <p id="headerSubtitle">Chu kỳ 1 • Cấp độ Beginner • Đồng bộ Google Sheets</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="sync-pill" onclick="syncFromCloud(true)" style="cursor:pointer;" title="Báº¥m Äá» Äá»ng bá» ngay">
+        <span class="sync-dot syncing" id="syncDot"></span>
+        <span id="syncText">Đang tải Sheets...</span>
+      </div>
+      <button class="btn-icon" id="soundBtn" onclick="toggleSound()">🔊 BẬT</button>
+      <button class="btn-icon" onclick="triggerDriveBackup()">☁️ Sao lưu</button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-bar">
+  <button class="nav-btn active" onclick="switchView('workout', this)">🏋️ LỊCH TẬP</button>
+  <button class="nav-btn" onclick="switchView('metrics', this)">📏 THỂ TRẠNG</button>
+  <button class="nav-btn" onclick="switchView('history', this)">📊 LỊCH SỬ</button>
+</div>
+
+
+<div id="view-workout" class="view-section active">
+  <main class="container">
+    
+    <section class="card col-sim" id="simSection">
+      <div class="card-header">
+        <div class="card-title">🎯 Mô Phỏng Động Tác 60FPS</div>
+        <span id="animStatusLabel" style="font-size:11.5px; color:var(--accent-emerald); font-weight:700;">● Đang chạy</span>
+      </div>
+
+      <div class="stage-box">
+        <div class="stage-overlay-top">
+          <span id="muscleTag" class="muscle-tag" style="background:var(--accent-gold-bg); color:var(--accent-gold);">Ngực • Vai • Tay sau</span>
+          <span id="breathPill" class="breath-pill" style="color:var(--accent-cyan);">HÍT VÀO</span>
+        </div>
+        <svg id="anatomySvg" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div class="stage-controls">
+        <div class="speed-group">
+          <button class="speed-btn" data-speed="0.6" onclick="setSpeed(0.6)">0.6x Chậm</button>
+          <button class="speed-btn active" data-speed="1" onclick="setSpeed(1)">1.0x Chuẩn</button>
+          <button class="speed-btn" data-speed="1.35" onclick="setSpeed(1.35)">1.35x Nhanh</button>
+        </div>
+        <button class="btn-icon" id="pauseAnimBtn" onclick="toggleAnimPause()">⏸ Tạm dừng</button>
+      </div>
+
+      <div class="ex-selector-wrap">
+        <span class="ex-selector-label">11 Động Tác Chuẩn Beginner (Bấm xem mẫu):</span>
+        <div class="ex-chips" id="exChipsContainer"></div>
+      </div>
+
+      <div class="form-guide">
+        <h3 id="guideTitle">Incline Push-ups (Chống đẩy tay kê cao)</h3>
+        <div class="form-sub" id="guideTarget">Nhịp độ: Hạ chậm 3s - Giữ 1s - Đẩy lên 1s</div>
+        <ul class="cue-list" id="guideCues"></ul>
+        <div class="joint-alert">
+          <strong>🛡 Bảo vệ khớp tuổi 40+:</strong>
+          <span id="guideJointNote"></span>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="card col-plan">
+      <div class="progress-banner">
+        <div class="progress-info">
+          <h2 id="cycleHeading">Chu Kỳ #1 • Lộ Trình Beginner 28 Ngày</h2>
+          <p id="cycleSubHeading">Bắt đầu: -- • Cấp bậc: Tân Binh (Recruit)</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="text-align:right;">
+            <div style="font-size:21px; font-weight:900; color:var(--accent-gold);" id="progressPercent">0%</div>
+            <div style="font-size:11.5px; color:var(--text-dim);" id="progressCount">0/28 Ngày</div>
+          </div>
+          <svg width="46" height="46" viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="20" fill="none" stroke="#1e293b" stroke-width="5"/>
+            <circle id="progressRing" cx="24" cy="24" r="20" fill="none" stroke="#10b981" stroke-width="5"
+                    stroke-dasharray="125.6" stroke-dashoffset="125.6" stroke-linecap="round"
+                    transform="rotate(-90 24 24)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="suggest-bar">
+        <div>
+          <strong style="color:var(--accent-emerald);">⚡ Hôm nay:</strong>
+          <span id="suggestedText">Đang đồng bộ buổi tập tiếp theo...</span>
+        </div>
+        <button class="btn-icon" style="border-color:var(--accent-emerald); color:var(--accent-emerald);" onclick="jumpToSuggested()">Tới buổi tập ▸</button>
+      </div>
+
+      <div class="week-tabs" id="weekTabs">
+        <button class="week-tab active" onclick="selectWeek(1)">TUẦN 1<span>Làm quen</span></button>
+        <button class="week-tab" onclick="selectWeek(2)">TUẦN 2<span>Ổn định</span></button>
+        <button class="week-tab" onclick="selectWeek(3)">TUẦN 3<span>Tăng bền</span></button>
+        <button class="week-tab" onclick="selectWeek(4)">TUẦN 4<span>Hoàn thiện</span></button>
+      </div>
+
+      <div class="days-grid" id="daysGrid"></div>
+
+      <div class="day-detail" id="dayDetailContainer"></div>
+    </section>
+  </main>
+</div>
+
+
+<div id="view-metrics" class="view-section">
+  <div class="single-col">
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header">
+        <div class="card-title">📏 Cập Nhật Chỉ Số Cơ Thể &amp; Cảm Nhận Thể Trạng</div>
+        <span style="font-size:11.5px; color:var(--accent-cyan);">Đồng bộ Google Sheets</span>
+      </div>
+      <div style="padding:16px;">
+        <div class="form-grid">
+          <div class="field-box">
+            <label>Cân nặng hiện tại (kg)</label>
+            <input type="number" step="0.1" id="inpWeight" class="field-input" placeholder="VÃ­ dá»¥: 72.5">
+          </div>
+          <div class="field-box">
+            <label>Vòng bụng ngang rốn (cm)</label>
+            <input type="number" step="0.5" id="inpWaist" class="field-input" placeholder="VÃ­ dá»¥: 86.0">
+          </div>
+          <div class="field-box">
+            <label>Mức độ mệt mỏi sau tập</label>
+            <select id="inpFatigue" class="field-select">
+              <option value="1/5 - Ráº¥t sung sá»©c">1/5 - Rất sung sức, còn dư nhiều lực</option>
+              <option value="2/5 - Vá»«a sá»©c (Chuáº©n)" selected>2/5 - Vừa sức, thở đều (Chuẩn Beginner)</option>
+              <option value="3/5 - HÆ¡i má»i cÆ¡">3/5 - Hơi mỏi cơ nhưng hồi phục nhanh</option>
+              <option value="4/5 - Má»t nhiá»u">4/5 - Mệt nhiều, cần ngủ sớm</option>
+              <option value="5/5 - QuÃ¡ táº£i">5/5 - Quá tải, cần thêm 1 ngày nghỉ</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label>Ghi nhận đau cơ / đau khớp (Gối, Lưng, Vai, Cổ tay)</label>
+            <input type="text" id="inpPain" class="field-input" placeholder="VÃ­ dá»¥: KhÃ´ng Äau / HÆ¡i cÄng cÆ¡ ÄÃ¹i">
+          </div>
+        </div>
+        <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+          <button class="btn-primary" onclick="submitBodyMetrics()">☁️ Lưu Chỉ Số Lên Google Sheets</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📋 Nhật Ký Chỉ Số Cơ Thể Gần Đây</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ngày</th>
+              <th>Chu kỳ / Ngày</th>
+              <th>Cân nặng</th>
+              <th>Vòng bụng</th>
+              <th>Mệt mỏi</th>
+              <th>Đau cơ / Khớp</th>
+            </tr>
+          </thead>
+          <tbody id="metricsTableBody">
+            <tr><td colspan="6" style="text-align:center; color:var(--text-dim);">Chưa có dữ liệu chỉ số cơ thể.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="view-history" class="view-section">
+  <div class="single-col">
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header" style="flex-wrap:wrap;">
+        <div class="card-title">🏆 Quản Lý Chu Kỳ 28 Ngày</div>
+        <button class="btn-primary" onclick="archiveAndStartNewCycle()">🔄 Chốt Chu Kỳ &amp; Mở Chu Kỳ Mới</button>
+      </div>
+      <div style="padding:14px 16px; font-size:13px; color:var(--text-muted);">
+        Khi hoàn thành 28 ngày, bấm <strong>Chốt Chu Kỳ &amp; Mở Chu Kỳ Mới</strong> để lưu toàn bộ thành tích (cân nặng, vòng bụng, kỷ lục Push-ups &amp; Plank) vào lịch sử vĩnh viễn và bắt đầu Chu kỳ mới.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Chu kỳ</th>
+              <th>Thời gian</th>
+              <th>Hoàn thành</th>
+              <th>Cân nặng</th>
+              <th>Vòng bụng</th>
+              <th>Push-ups</th>
+              <th>Plank</th>
+            </tr>
+          </thead>
+          <tbody id="cycleHistoryBody">
+            <tr><td colspan="7" style="text-align:center; color:var(--text-dim);">Đang ở Chu kỳ #1. Chưa có chu kỳ lưu trữ trước đó.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🕒 Nhật Ký Đồng Bộ Các Buổi Tập</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ngày tập</th>
+              <th>Chu kỳ / Ngày</th>
+              <th>Nội dung</th>
+              <th>Khối lượng</th>
+              <th>Thời gian</th>
+              <th>Thiết bị</th>
+            </tr>
+          </thead>
+          <tbody id="workoutLogsBody">
+            <tr><td colspan="6" style="text-align:center; color:var(--text-dim);">Chưa có buổi tập nào được ghi nhận.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-backdrop" id="playerModal">
+  <div class="player-modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px;">
+      <span id="playerPhaseBadge" style="font-size:11.5px; font-weight:800; padding:5px 11px; border-radius:999px; background:var(--accent-gold-bg); color:var(--accent-gold);">HIỆP 1 / 3</span>
+      <span id="playerStepCount" style="font-size:12px; font-weight:700; color:var(--text-muted);">Bước 1/15</span>
+      <button class="btn-icon" onclick="closePlayer()">✕ Thoát</button>
+    </div>
+
+    <div class="player-progress-track">
+      <div class="player-progress-fill" id="playerProgressFill"></div>
+    </div>
+
+    <div class="player-body">
+      <div style="background:radial-gradient(circle at 50% 45%, #162238 0%, #090d16 100%); border:1px solid var(--border); border-radius:14px; position:relative;">
+        <div class="stage-overlay-top">
+          <span id="playerMuscleTag" class="muscle-tag" style="background:var(--accent-gold-bg); color:var(--accent-gold);">Nhóm cơ</span>
+          <span id="playerBreathPill" class="breath-pill" style="color:var(--accent-cyan);">HÍT VÀO</span>
+        </div>
+        <svg id="playerSvg" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div style="text-align:center;">
+        <div id="playerExName" style="font-size:19px; font-weight:900; margin-bottom:4px;">Incline Push-ups</div>
+        <div id="playerTargetText" style="font-size:13px; color:var(--accent-cyan); font-weight:700;">Mục tiêu: 8 lần</div>
+        <div class="timer-display" id="playerTimerDisplay">00:30</div>
+        <p id="playerTipText" style="font-size:12.5px; color:var(--text-muted); max-width:440px; margin:4px auto 12px;"></p>
+        <div id="playerActions" style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastMsg">Đã đồng bộ lên Google Sheets!</div>
+
+<script>
+
+
+
+
+function detectDeviceName() {
+  const ua = navigator.userAgent || '';
+  if (/iPhone/i.test(ua)) return 'iPhone (Safari/WebApp)';
+  if (/iPad/i.test(ua)) return 'iPad';
+  if (/Android/i.test(ua)) return 'Android / Tablet';
+  if (/Windows/i.test(ua)) return 'Windows PC';
+  if (/Macintosh/i.test(ua)) return 'MacBook / Mac';
+  return 'Tr\u00ecnh duy\u1ec7t Web';
+}
+const CURRENT_DEVICE = detectDeviceName();
+
+let wakeLockObj = null;
+async function requestWakeLock() {
+  try {
+    if ('wakeLock' in navigator) {
+      wakeLockObj = await navigator.wakeLock.request('screen');
+    }
+  } catch (e) {}
+}
+function releaseWakeLock() {
+  try {
+    if (wakeLockObj) { wakeLockObj.release(); wakeLockObj = null; }
+  } catch (e) {}
+}
+
+
+
+
+const EXERCISES = {
+  incline_pushup: {
+    id: 'incline_pushup',
+    name: 'Incline Push-ups (Ch\u1ed1ng \u0111\u1ea9y tay k\u00ea cao)',
+    shortName: 'Incline Push-ups',
+    muscle: 'Ng\u1ef1c \u2022 Vai \u2022 Tay sau',
+    color: '#f59e0b',
+    type: 'reps',
+    tempo: 'H\u1ea1 ch\u1eadm 3s - Gi\u1eef 1s - \u0110\u1ea9y l\u00ean 1s',
+    cues: [
+      '\u0110\u1eb7t hai tay r\u1ed9ng h\u01a1n vai l\u00ean m\u00e9p b\u00e0n ch\u1eafc ch\u1eafn ho\u1eb7c gh\u1ebf t\u1ef1a c\u1ed1 \u0111\u1ecbnh.',
+      'Gi\u1eef \u0111\u1ea7u, l\u01b0ng, h\u00f4ng v\u00e0 g\u00f3t ch\u00e2n t\u1ea1o th\u00e0nh \u0111\u01b0\u1eddng th\u1eb3ng t\u1eafp, si\u1ebft nh\u1eb9 b\u1ee5ng.',
+      'H\u1ea1 ng\u1ef1c s\u00e1t m\u00e9p b\u00e0n trong 3 gi\u00e2y (h\u00edt v\u00e0o), kh\u00e9p khu\u1ef7u tay 45 \u0111\u1ed9, \u0111\u1ea9y th\u1eb3ng tay (th\u1edf ra).'
+    ],
+    jointNote: 'K\u00ea tay cao gi\u1ea3m 40% t\u1ea3i tr\u1ecdng l\u00ean c\u1ed5 tay v\u00e0 kh\u1edbp vai so v\u1edbi ch\u1ed1ng \u0111\u1ea9y s\u00e0n.'
+  },
+  plank: {
+    id: 'plank',
+    name: 'Forearm Plank (Gi\u1eef th\u1eb3ng ng\u01b0\u1eddi tr\u00ean c\u1eb3ng tay)',
+    shortName: 'Plank',
+    muscle: 'C\u01a1 b\u1ee5ng s\u00e2u (Core) \u2022 L\u01b0ng',
+    color: '#10b981',
+    type: 'time',
+    tempo: 'H\u00edt th\u1edf \u0111\u1ec1u s\u00e2u, kh\u00f4ng n\u00edn th\u1edf',
+    cues: [
+      'Ch\u1ed1ng hai khu\u1ef7u tay vu\u00f4ng g\u00f3c ngay d\u01b0\u1edbi kh\u1edbp vai, c\u1eb3ng tay song song.',
+      'Si\u1ebft ch\u1eb7t c\u01a1 m\u00f4ng v\u00e0 k\u00e9o r\u1ed1n h\u01b0\u1edbng v\u1ec1 ph\u00eda c\u1ed9t s\u1ed1ng \u0111\u1ec3 kh\u00f3a khung ch\u1eadu.',
+      'M\u1eaft nh\u00ecn xu\u1ed1ng s\u00e0n gi\u1eefa hai tay \u0111\u1ec3 gi\u1eef \u0111\u1ed1t s\u1ed1ng c\u1ed5 th\u1eb3ng h\u00e0ng v\u1edbi l\u01b0ng.'
+    ],
+    jointNote: 'Kh\u00f4ng \u0111\u1ec3 v\u00f5ng th\u1eaft l\u01b0ng. D\u1eebng ngay n\u1ebfu m\u1ecfi l\u01b0ng d\u01b0\u1edbi tr\u01b0\u1edbc khi m\u1ecfi b\u1ee5ng.'
+  },
+  leg_raises: {
+    id: 'leg_raises',
+    name: 'Lying Leg Raises (N\u1eb1m ng\u1eeda n\u00e2ng ch\u00e2n)',
+    shortName: 'Lying Leg Raises',
+    muscle: 'B\u1ee5ng d\u01b0\u1edbi \u2022 C\u01a1 g\u1eadp h\u00f4ng',
+    color: '#10b981',
+    type: 'reps',
+    tempo: 'N\u00e2ng 1.5s - H\u1ea1 ch\u1eadm 3s',
+    cues: [
+      'N\u1eb1m ng\u1eeda tr\u00ean th\u1ea3m, \u00fap hai b\u00e0n tay \u0111\u1eb7t nh\u1eb9 d\u01b0\u1edbi m\u00f4ng h\u1ed7 tr\u1ee3 khung ch\u1eadu.',
+      '\u00c9p ch\u1eb7t th\u1eaft l\u01b0ng d\u00e1n s\u00e1t xu\u1ed1ng m\u1eb7t s\u00e0n trong su\u1ed1t \u0111\u1ed9ng t\u00e1c.',
+      'N\u00e2ng ch\u00e2n l\u00ean g\u00f3c 80 \u0111\u1ed9 (th\u1edf ra) r\u1ed3i h\u1ea1 ch\u1eadm xu\u1ed1ng c\u00e1ch s\u00e0n 10cm (h\u00edt v\u00e0o).'
+    ],
+    jointNote: 'Ch\u1ec9 h\u1ea1 ch\u00e2n t\u1edbi \u0111\u1ed9 cao m\u00e0 th\u1eaft l\u01b0ng v\u1eabn ch\u1ea1m s\u00e0n.'
+  },
+  squats: {
+    id: 'squats',
+    name: 'Chair / Bodyweight Squats (\u0110\u1ee9ng l\u00ean ng\u1ed3i xu\u1ed1ng)',
+    shortName: 'Bodyweight Squats',
+    muscle: '\u0110\u00f9i tr\u01b0\u1edbc \u2022 M\u00f4ng \u2022 Kh\u1edbp h\u00e1ng',
+    color: '#38bdf8',
+    type: 'reps',
+    tempo: 'Ng\u1ed3i xu\u1ed1ng 3s - \u0110\u1ee9ng l\u00ean 1.5s',
+    cues: [
+      'Hai ch\u00e2n m\u1edf r\u1ed9ng b\u1eb1ng vai, m\u0169i ch\u00e2n xoay nh\u1eb9 15 \u0111\u1ed9.',
+      '\u0110\u1ea9y h\u00f4ng ra sau nh\u01b0 \u0111ang ng\u1ed3i xu\u1ed1ng m\u1ed9t chi\u1ebfc gh\u1ebf ph\u00eda sau.',
+      'Gi\u1eef ng\u1ef1c m\u1edf, l\u01b0ng th\u1eb3ng t\u1ef1 nhi\u00ean, d\u1ed3n tr\u1ecdng t\u00e2m v\u00e0o gi\u1eefa b\u00e0n ch\u00e2n v\u00e0 g\u00f3t.'
+    ],
+    jointNote: '\u0110\u1ea7u g\u1ed1i lu\u00f4n m\u1edf theo h\u01b0\u1edbng m\u0169i ch\u00e2n, tr\u00e1nh \u0111\u1ec3 hai g\u1ed1i ch\u1ee5m v\u00e0o trong.'
+  },
+  glute_bridges: {
+    id: 'glute_bridges',
+    name: 'Glute Bridges (N\u1eb1m ng\u1eeda n\u00e2ng h\u00f4ng)',
+    shortName: 'Glute Bridges',
+    muscle: 'C\u01a1 m\u00f4ng \u2022 \u0110\u00f9i sau \u2022 L\u01b0ng d\u01b0\u1edbi',
+    color: '#38bdf8',
+    type: 'reps',
+    tempo: '\u0110\u1ea9y l\u00ean 1.5s - Si\u1ebft \u0111\u1ec9nh 1.5s - H\u1ea1 2s',
+    cues: [
+      'N\u1eb1m ng\u1eeda co g\u1ed1i, g\u00f3t ch\u00e2n c\u00e1ch m\u00f4ng kho\u1ea3ng 1 gang tay.',
+      'Nh\u1ea5n g\u00f3t ch\u00e2n xu\u1ed1ng s\u00e0n, th\u1edf ra \u0111\u1ea9y h\u00f4ng l\u00ean cao t\u1edbi khi vai \u2013 h\u00f4ng \u2013 g\u1ed1i th\u1eb3ng h\u00e0ng.',
+      'Si\u1ebft ch\u1eb7t m\u00f4ng \u1edf \u0111i\u1ec3m cao nh\u1ea5t 1\u20132 gi\u00e2y r\u1ed3i h\u1ea1 t\u1eeb t\u1eeb.'
+    ],
+    jointNote: 'Gi\u1ea3i ph\u00f3ng \u00e1p l\u1ef1c cho \u0111\u0129a \u0111\u1ec7m c\u1ed9t s\u1ed1ng th\u1eaft l\u01b0ng \u1edf ng\u01b0\u1eddi ng\u1ed3i nhi\u1ec1u.'
+  },
+  bird_dogs: {
+    id: 'bird_dogs',
+    name: 'Bird Dogs (Ch\u1ed1ng 4 \u0111i\u1ec3m du\u1ed7i tay ch\u00e2n ch\u00e9o)',
+    shortName: 'Bird Dogs',
+    muscle: 'C\u01a1 d\u1ef1ng s\u1ed1ng \u2022 C\u00e2n b\u1eb1ng Core',
+    color: '#10b981',
+    type: 'reps',
+    tempo: 'Du\u1ed7i ch\u1eadm 2s - Gi\u1eef th\u0103ng b\u1eb1ng 2s',
+    cues: [
+      'V\u00e0o t\u01b0 th\u1ebf b\u00f2 4 \u0111i\u1ec3m: c\u1ed5 tay d\u01b0\u1edbi vai, \u0111\u1ea7u g\u1ed1i d\u01b0\u1edbi h\u00f4ng, l\u01b0ng ph\u1eb3ng.',
+      'Du\u1ed7i th\u1eb3ng tay ph\u1ea3i v\u1ec1 tr\u01b0\u1edbc \u0111\u1ed3ng th\u1eddi du\u1ed7i th\u1eb3ng ch\u00e2n tr\u00e1i ra sau (th\u1edf ra).',
+      'Gi\u1eef h\u00f4ng c\u00e2n b\u1eb1ng kh\u00f4ng l\u1eadt nghi\u00eang trong 2 gi\u00e2y r\u1ed3i thu v\u1ec1 \u0111\u1ed5i b\u00ean.'
+    ],
+    jointNote: 'Kh\u00f4ng \u0111\u00e1 ch\u00e2n qu\u00e1 cao l\u00e0m v\u00f5ng l\u01b0ng; ch\u1ec9 n\u00e2ng ch\u00e2n ngang chi\u1ec1u cao h\u00f4ng.'
+  },
+  jumping_jacks: {
+    id: 'jumping_jacks',
+    name: 'Low-Impact Jumping Jacks (B\u1eadt nh\u1ea3y nh\u1eb9 / B\u01b0\u1edbc ngang)',
+    shortName: 'Low-Impact Jacks',
+    muscle: 'Tim m\u1ea1ch \u2022 \u0110\u1ed1t m\u1ee1 to\u00e0n th\u00e2n',
+    color: '#ef4444',
+    type: 'time',
+    tempo: 'Nh\u1ecbp \u0111i\u1ec7u \u0111\u1ec1u, ti\u1ebfp \u0111\u1ea5t \u00eam',
+    cues: [
+      '\u0110\u1ee9ng th\u1eb3ng, hai tay xu\u00f4i theo th\u00e2n, si\u1ebft nh\u1eb9 b\u1ee5ng.',
+      'B\u1eadt nh\u1ea3y nh\u1eb9 t\u00e1ch hai ch\u00e2n r\u1ed9ng b\u1eb1ng vai \u0111\u1ed3ng th\u1eddi vung tay l\u00ean qua \u0111\u1ea7u (ho\u1eb7c b\u01b0\u1edbc t\u1eebng ch\u00e2n sang ngang).',
+      'Gi\u1eef nh\u1ecbp th\u1edf \u0111\u1ec1u \u0111\u1eb7n li\u00ean t\u1ee5c trong su\u1ed1t th\u1eddi gian \u0111\u1ebfm ng\u01b0\u1ee3c.'
+    ],
+    jointNote: 'N\u1ebfu kh\u1edbp g\u1ed1i nh\u1ea1y c\u1ea3m, ch\u1ecdn bi\u1ebfn th\u1ec3 b\u01b0\u1edbc t\u1eebng ch\u00e2n sang ngang (Step Jacks).'
+  },
+  mountain_climbers: {
+    id: 'mountain_climbers',
+    name: 'Slow Mountain Climbers (Leo n\u00fai ki\u1ec3m so\u00e1t)',
+    shortName: 'Mountain Climbers',
+    muscle: 'B\u1ee5ng d\u01b0\u1edbi \u2022 Vai \u2022 S\u1ee9c b\u1ec1n',
+    color: '#ef4444',
+    type: 'time',
+    tempo: 'K\u00e9o g\u1ed1i ch\u1eadm c\u00f3 ki\u1ec3m so\u00e1t',
+    cues: [
+      'Ch\u1ed1ng hai tay th\u1eb3ng d\u01b0\u1edbi vai (c\u00f3 th\u1ec3 ch\u1ed1ng tay l\u00ean gh\u1ebf cao n\u1ebfu m\u1edbi t\u1eadp).',
+      'K\u00e9o \u0111\u1ea7u g\u1ed1i ph\u1ea3i h\u01b0\u1edbng v\u1ec1 ng\u1ef1c trong 1 gi\u00e2y (th\u1edf ra) r\u1ed3i \u0111\u01b0a v\u1ec1, \u0111\u1ed5i g\u1ed1i tr\u00e1i.',
+      'Gi\u1eef h\u00f4ng c\u1ed1 \u0111\u1ecbnh, kh\u00f4ng nh\u1ea5p nh\u00f4 l\u00ean xu\u1ed1ng.'
+    ],
+    jointNote: 'T\u1eadp ch\u1eadm c\u00f3 ki\u1ec3m so\u00e1t gi\u00fap c\u01a1 b\u1ee5ng d\u01b0\u1edbi si\u1ebft s\u00e2u v\u00e0 an to\u00e0n cho c\u1ed5 tay.'
+  },
+  flutter_kicks: {
+    id: 'flutter_kicks',
+    name: 'Flutter Kicks (\u0110\u00e1 ch\u00e2n c\u1eaft k\u00e9o th\u1ea5p)',
+    shortName: 'Flutter Kicks',
+    muscle: 'B\u1ee5ng d\u01b0\u1edbi \u2022 C\u01a1 l\u00f5i s\u00e2u',
+    color: '#10b981',
+    type: 'time',
+    tempo: 'Bi\u00ean \u0111\u1ed9 ng\u1eafn, th\u1edf \u0111\u1ec1u',
+    cues: [
+      'N\u1eb1m ng\u1eeda, \u0111\u1eb7t hai b\u00e0n tay d\u01b0\u1edbi h\u00f4ng, \u00e9p ch\u1eb7t th\u1eaft l\u01b0ng xu\u1ed1ng s\u00e0n.',
+      'N\u00e2ng hai ch\u00e2n th\u1eb3ng c\u00e1ch m\u1eb7t s\u00e0n kho\u1ea3ng 15\u201320cm.',
+      '\u0110\u00e1 lu\u00e2n phi\u00ean t\u1eebng ch\u00e2n l\u00ean xu\u1ed1ng v\u1edbi bi\u00ean \u0111\u1ed9 nh\u1ecf v\u00e0 nh\u1ecbp nh\u00e0ng.'
+    ],
+    jointNote: 'N\u1ebfu c\u0103ng th\u1eaft l\u01b0ng, n\u00e2ng g\u00f3c ch\u00e2n cao h\u01a1n (kho\u1ea3ng 40 \u0111\u1ed9) \u0111\u1ec3 gi\u1ea3m \u0111\u00f2n b\u1ea9y.'
+  },
+  reverse_lunges: {
+    id: 'reverse_lunges',
+    name: 'Reverse Lunges (B\u01b0\u1edbc l\u00f9i ch\u00f9ng ch\u00e2n)',
+    shortName: 'Reverse Lunges',
+    muscle: '\u0110\u00f9i \u2022 M\u00f4ng \u2022 Th\u0103ng b\u1eb1ng h\u00e1ng',
+    color: '#38bdf8',
+    type: 'reps',
+    tempo: 'B\u01b0\u1edbc l\u00f9i 2.5s - \u0110\u1ea1p g\u00f3t \u0111\u1ee9ng l\u00ean 1.5s',
+    cues: [
+      '\u0110\u1ee9ng th\u1eb3ng hai ch\u00e2n r\u1ed9ng b\u1eb1ng h\u00f4ng, tay ch\u1ed1ng h\u00f4ng ho\u1eb7c \u0111an tr\u01b0\u1edbc ng\u1ef1c.',
+      'B\u01b0\u1edbc m\u1ed9t ch\u00e2n d\u00e0i ra sau, h\u1ea1 tr\u1ecdng t\u00e2m cho t\u1edbi khi hai \u0111\u1ea7u g\u1ed1i t\u1ea1o g\u00f3c ~90 \u0111\u1ed9.',
+      'D\u1ed3n l\u1ef1c v\u00e0o g\u00f3t ch\u00e2n tr\u01b0\u1edbc \u0111\u1ee9ng th\u1eb3ng d\u1eady r\u1ed3i \u0111\u1ed5i ch\u00e2n.'
+    ],
+    jointNote: 'B\u01b0\u1edbc l\u00f9i ra sau gi\u00fap g\u1ed1i ch\u00e2n tr\u1ee5 kh\u00f4ng tr\u01b0\u1ee3t qua m\u0169i ch\u00e2n, b\u1ea3o v\u1ec7 s\u1ee5n g\u1ed1i t\u1ed1i \u0111a.'
+  },
+  side_plank: {
+    id: 'side_plank',
+    name: 'Side Plank / Bent-Knee Side Plank (Plank nghi\u00eang)',
+    shortName: 'Side Plank',
+    muscle: 'C\u01a1 li\u00ean s\u01b0\u1eddn (Si\u1ebft eo) \u2022 H\u00f4ng',
+    color: '#10b981',
+    type: 'time',
+    tempo: 'Gi\u1eef h\u00f4ng n\u00e2ng cao, th\u1edf \u0111\u1ec1u',
+    cues: [
+      'N\u1eb1m nghi\u00eang, ch\u1ed1ng khu\u1ef7u tay vu\u00f4ng g\u00f3c ngay d\u01b0\u1edbi vai.',
+      'N\u00e2ng h\u00f4ng r\u1eddi s\u00e0n \u0111\u1ec3 \u0111\u1ea7u, vai, h\u00f4ng v\u00e0 ch\u00e2n th\u1eb3ng h\u00e0ng (c\u00f3 th\u1ec3 g\u1eadp g\u1ed1i ch\u00e2n d\u01b0\u1edbi).',
+      'Si\u1ebft ch\u1eb7t c\u01a1 li\u00ean s\u01b0\u1eddn ph\u00eda d\u01b0\u1edbi s\u00e0n, gi\u1eef nguy\u00ean r\u1ed3i \u0111\u1ed5i b\u00ean.'
+    ],
+    jointNote: '\u0110\u1eb7t khu\u1ef7u tay th\u1eb3ng \u0111\u1ee9ng ngay d\u01b0\u1edbi vai \u0111\u1ec3 kh\u00f4ng g\u00e2y m\u1ecfi kh\u1edbp vai.'
+  }
+};
+
+
+
+
+const DOW_NAMES = ['Th\u1ee9 2', 'Th\u1ee9 3', 'Th\u1ee9 4', 'Th\u1ee9 5', 'Th\u1ee9 6', 'Th\u1ee9 7', 'CN'];
+
+function buildSchedule() {
+  const days = [];
+  for (let d = 1; d <= 28; d++) {
+    const week = Math.ceil(d / 7);
+    const dowIdx = (d - 1) % 7;
+    const dow = DOW_NAMES[dowIdx];
+
+    if (dowIdx === 0) {
+      const cfg = [
+        { sets: 3, push: 8, plank: 20, leg: 8, rest: 60 },
+        { sets: 3, push: 10, plank: 25, leg: 10, rest: 55 },
+        { sets: 4, push: 10, plank: 30, leg: 12, rest: 50 },
+        { sets: 4, push: 12, plank: 35, leg: 12, rest: 45 }
+      ][week - 1];
+      days.push({
+        day: d, week, dow, type: 'train',
+        title: 'Bu\u1ed5i A: Th\u00e2n Tr\u00ean & B\u1ee5ng D\u01b0\u1edbi (Tu\u1ea7n ' + week + ')',
+        subtitle: 'M\u1edf r\u1ed9ng l\u1ed3ng ng\u1ef1c, k\u00edch ho\u1ea1t c\u01a1 b\u1ee5ng s\u00e2u an to\u00e0n cho c\u1ed5 tay & th\u1eaft l\u01b0ng.',
+        items: [
+          { exId: 'incline_pushup', sets: cfg.sets, target: cfg.push, unit: 'l\u1ea7n', rest: cfg.rest },
+          { exId: 'plank', sets: cfg.sets, target: cfg.plank, unit: 'gi\u00e2y', rest: cfg.rest },
+          { exId: 'leg_raises', sets: week >= 4 ? 4 : 3, target: cfg.leg, unit: 'l\u1ea7n', rest: cfg.rest }
+        ]
+      });
+    } else if (dowIdx === 1) {
+      const cfg = [
+        { sets: 3, sq: 10, glute: 12, bird: 8, rest: 60 },
+        { sets: 3, sq: 12, glute: 15, bird: 10, rest: 55 },
+        { sets: 4, sq: 12, glute: 15, bird: 12, rest: 50 },
+        { sets: 4, sq: 15, glute: 18, bird: 12, rest: 45 }
+      ][week - 1];
+      days.push({
+        day: d, week, dow, type: 'train',
+        title: 'Bu\u1ed5i B: \u0110\u00f9i M\u00f4ng & C\u00e2n B\u1eb1ng L\u01b0ng (Tu\u1ea7n ' + week + ')',
+        subtitle: '\u0110\u1ed1t calo qua nh\u00f3m c\u01a1 l\u1edbn v\u00e0 gi\u1ea3i ph\u00f3ng \u00e1p l\u1ef1c c\u1ed9t s\u1ed1ng th\u1eaft l\u01b0ng.',
+        items: [
+          { exId: 'squats', sets: cfg.sets, target: cfg.sq, unit: 'l\u1ea7n', rest: cfg.rest },
+          { exId: 'glute_bridges', sets: cfg.sets, target: cfg.glute, unit: 'l\u1ea7n', rest: cfg.rest },
+          { exId: 'bird_dogs', sets: week >= 4 ? 4 : 3, target: cfg.bird, unit: 'l\u1ea7n/b\u00ean', rest: cfg.rest }
+        ]
+      });
+    } else if (dowIdx === 2) {
+      days.push({
+        day: d, week, dow, type: 'rest',
+        title: 'Ngh\u1ec9 Ph\u1ee5c H\u1ed3i Ch\u1ee7 \u0110\u1ed9ng (Active Recovery)',
+        subtitle: 'T\u00e1i t\u1ea1o s\u1ee3i c\u01a1, h\u1ea1 hormone Cortisol gi\u00fap gi\u1ea3m t\u00edch m\u1ee1 b\u1ee5ng.',
+        restAdvice: '\u0110i b\u1ed9 nhanh nh\u1eb9 nh\u00e0ng 20\u201325 ph\u00fat, xoay kh\u1edbp vai/h\u00f4ng v\u00e0 u\u1ed1ng \u0111\u1ee7 2\u20132.5 l\u00edt n\u01b0\u1edbc.'
+      });
+    } else if (dowIdx === 3) {
+      const cfg = [
+        { sets: 3, jack: 25, mc: 20, fl: 20, rest: 55 },
+        { sets: 3, jack: 30, mc: 25, fl: 25, rest: 50 },
+        { sets: 4, jack: 30, mc: 30, fl: 30, rest: 45 },
+        { sets: 4, jack: 40, mc: 35, fl: 30, rest: 45 }
+      ][week - 1];
+      days.push({
+        day: d, week, dow, type: 'train',
+        title: 'Bu\u1ed5i C: \u0110\u1ed1t M\u1ee1 Tim M\u1ea1ch & Core (Tu\u1ea7n ' + week + ')',
+        subtitle: 'T\u0103ng nh\u1ecbp tim v\u00f9ng \u0111\u1ed1t m\u1ee1 v\u00e0 si\u1ebft g\u1ecdn v\u00f9ng b\u1ee5ng d\u01b0\u1edbi kh\u00f4ng g\u00e2y h\u1ea1i g\u1ed1i.',
+        items: [
+          { exId: 'jumping_jacks', sets: cfg.sets, target: cfg.jack, unit: 'gi\u00e2y', rest: cfg.rest },
+          { exId: 'mountain_climbers', sets: cfg.sets, target: cfg.mc, unit: 'gi\u00e2y', rest: cfg.rest },
+          { exId: 'flutter_kicks', sets: 3, target: cfg.fl, unit: 'gi\u00e2y', rest: cfg.rest }
+        ]
+      });
+    } else if (dowIdx === 4) {
+      const cfg = [
+        { sets: 3, push: 8, lunge: 8, side: 15, rest: 60 },
+        { sets: 3, push: 10, lunge: 10, side: 20, rest: 55 },
+        { sets: 4, push: 10, lunge: 12, side: 25, rest: 50 },
+        { sets: 4, push: 12, lunge: 12, side: 30, rest: 45 }
+      ][week - 1];
+      days.push({
+        day: d, week, dow, type: 'train',
+        title: 'Bu\u1ed5i D: To\u00e0n Th\u00e2n & Si\u1ebft Eo (Tu\u1ea7n ' + week + ')',
+        subtitle: 'C\u1ee7ng c\u1ed1 s\u1ee9c m\u1ea1nh t\u1ed5ng th\u1ec3 v\u00e0 t\u1ea1o \u0111\u01b0\u1eddng n\u00e9t c\u01a1 li\u00ean s\u01b0\u1eddn hai b\u00ean eo.',
+        items: [
+          { exId: 'incline_pushup', sets: cfg.sets, target: cfg.push, unit: 'l\u1ea7n', rest: cfg.rest },
+          { exId: 'reverse_lunges', sets: 3, target: cfg.lunge, unit: 'l\u1ea7n/ch\u00e2n', rest: cfg.rest },
+          { exId: 'side_plank', sets: 3, target: cfg.side, unit: 'gi\u00e2y/b\u00ean', rest: cfg.rest }
+        ]
+      });
+    } else if (dowIdx === 5 && (week === 1 || week === 2 || week === 4)) {
+      days.push({
+        day: d, week, dow, type: 'test',
+        title: 'Ng\u00e0y Ki\u1ec3m Tra Th\u1ec3 L\u1ef1c (Test Day - Tu\u1ea7n ' + week + ')',
+        subtitle: '\u0110o l\u01b0\u1eddng s\u1ee9c m\u1ea1nh th\u1ef1c t\u1ebf. Ngh\u1ec9 3 ph\u00fat gi\u1eefa 2 b\u00e0i ki\u1ec3m tra.'
+      });
+    } else {
+      days.push({
+        day: d, week, dow, type: 'rest',
+        title: 'Ngh\u1ec9 Ng\u01a1i Ho\u00e0n To\u00e0n & Ph\u1ee5c H\u1ed3i H\u1ec7 Th\u1ea7n Kinh',
+        subtitle: 'C\u01a1 b\u1eafp ph\u1ee5c h\u1ed3i t\u1ed1t nh\u1ea5t khi ng\u1ee7 \u0111\u1ee7 7\u20138 ti\u1ebfng.',
+        restAdvice: '\u01afu ti\u00ean b\u1eefa \u0103n gi\u00e0u \u0111\u1ea1m (tr\u1ee9ng, c\u00e1, th\u1ecbt n\u1ea1c, \u1ee9c g\u00e0) v\u00e0 rau xanh.'
+      });
+    }
+  }
+  return days;
+}
+const SCHEDULE = buildSchedule();
+
+
+
+
+const CACHE_KEY = 'mf40_cloud_cache_v3';
+const QUEUE_KEY = 'mf40_offline_queue_v3';
+
+// Safari chặn localStorage trong iframe của Apps Script -> luôn bọc try/catch
+function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+let cloudState = {
+  currentCycle: 1,
+  cycleStartDate: '',
+  completedDays: [],
+  suggestedDay: 1,
+  tests: { 6: { push: '', plank: '' }, 13: { push: '', plank: '' }, 27: { push: '', plank: '' } },
+  metricsList: [],
+  workoutLogs: [],
+  cycleHistory: [],
+  revision: 0
+};
+
+let uiState = {
+  selectedDay: 1,
+  selectedWeek: 1,
+  activeExId: 'incline_pushup',
+  speed: 1,
+  paused: false,
+  sound: true
+};
+
+function setSyncStatus(mode, text) {
+  const dot = document.getElementById('syncDot');
+  const lbl = document.getElementById('syncText');
+  dot.className = 'sync-dot' + (mode === 'syncing' ? ' syncing' : (mode === 'error' ? ' error' : ''));
+  lbl.textContent = text;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toastMsg');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// Địa chỉ API Apps Script (bản triển khai /exec)
+const API_URL = 'https://script.google.com/macros/s/AKfycbz_IaA509fpKcOH-dl_1ay_-sOQa2UqJMAoXXLGbJXTwN0ahkjKeI6U38d46qXOt9M1/exec';
+
+// Gọi Apps Script bằng fetch (POST text/plain để tránh preflight CORS)
+function runServer(fnName, payload) {
+  return fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ fn: fnName, payload: payload === undefined ? null : payload }),
+    redirect: 'follow'
+  })
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(j => { if (j && j.error) throw new Error(j.error); return j; });
+}
+
+function enqueueOfflineAction(fnName, payload) {
+  try {
+    const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
+    q.push({ fnName, payload, ts: Date.now() });
+    localStorage.setItem(QUEUE_KEY, JSON.stringify(q));
+  } catch (e) {}
+}
+
+async function flushOfflineQueue() {
+  let q = [];
+  try { q = JSON.parse(safeGet(QUEUE_KEY) || '[]'); } catch (e) {}
+  if (!q.length) return;
+  const remaining = [];
+  for (const item of q) {
+    try {
+      await runServer(item.fnName, item.payload);
+    } catch (e) {
+      remaining.push(item);
+    }
+  }
+  safeSet(QUEUE_KEY, JSON.stringify(remaining));
+  if (remaining.length === 0) showToast('\u2713 \u0110\u00e3 \u0111\u1ea9y b\u00f9 d\u1eef li\u1ec7u ngo\u1ea1i tuy\u1ebfn l\u00ean Google Sheets!');
+}
+
+async function syncFromCloud(isManual = false) {
+  setSyncStatus('syncing', '\u0110ang \u0111\u1ed3ng b\u1ed9...');
+  try {
+    await flushOfflineQueue();
+    const res = await runServer('getAppState');
+    if (res && res.ok) {
+      cloudState = res;
+      safeSet(CACHE_KEY, JSON.stringify(cloudState));
+      setSyncStatus('ok', '\u0110\u00e3 \u0111\u1ed3ng b\u1ed9 (' + res.serverTime.split(' ')[0] + ')');
+      if (isManual) showToast('\u2713 \u0110\u00e3 c\u1eadp nh\u1eadt d\u1eef li\u1ec7u m\u1edbi nh\u1ea5t t\u1eeb Google Sheets');
+
+      if (!isManual && res.suggestedDay) {
+        uiState.selectedDay = res.suggestedDay;
+        uiState.selectedWeek = Math.ceil(res.suggestedDay / 7);
+      }
+      renderAllUI();
+    }
+  } catch (err) {
+    const cached = safeGet(CACHE_KEY);
+    if (cached) {
+      try { cloudState = JSON.parse(cached); renderAllUI(); } catch (e2) {}
+    }
+    setSyncStatus('error', 'Ch\u1ebf \u0111\u1ed9 Offline (Ch\u1edd m\u1ea1ng)');
+  }
+}
+
+window.addEventListener('online', () => syncFromCloud(false));
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) syncFromCloud(false);
+});
+
+
+
+
+let audioCtx = null;
+function playBeep(freq = 660, duration = 0.12) {
+  if (!uiState.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+function toggleSound() {
+  uiState.sound = !uiState.sound;
+  document.getElementById('soundBtn').textContent = uiState.sound ? '\ud83d\udd0a B\u1eacT' : '\ud83d\udd07 T\u1eaeT';
+  if (uiState.sound) playBeep(880, 0.1);
+}
+
+
+
+
+function renderAthleteSVG(svgEl, exId, p) {
+  const ex = EXERCISES[exId] || EXERCISES.incline_pushup;
+  const glowColor = ex.color;
+  const baseFloor = '<line x1="30" y1="225" x2="370" y2="225" stroke="#334155" stroke-width="2" stroke-linecap="round"/>';
+  let propHtml = '';
+  let bodyHtml = '';
+
+  const limb = (x1, y1, x2, y2, w, col = '#cbd5e1') =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const joint = (x, y, r = 4, col = '#f8fafc') =>
+    `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+
+  if (exId === 'incline_pushup') {
+    propHtml = '<rect x="275" y="150" width="75" height="12" rx="4" fill="#334155"/><rect x="285" y="162" width="10" height="63" fill="#1e293b"/><rect x="330" y="162" width="10" height="63" fill="#1e293b"/>';
+    const footX = 95, footY = 220, handX = 285, handY = 148;
+    const shX = 262 + p * 18, shY = 102 + p * 34;
+    const hipX = (footX + shX) * 0.52, hipY = (footY + shY) * 0.52 - 3;
+    const elbX = 278 + p * 16, elbY = 126 + p * 18;
+    bodyHtml = limb(footX, footY, hipX, hipY, 13, '#64748b') + limb(hipX, hipY, shX, shY, 16, '#94a3b8') +
+      `<line x1="${hipX+6}" y1="${hipY-2}" x2="${shX-6}" y2="${shY+2}" stroke="${glowColor}" stroke-width="11" stroke-linecap="round" opacity="0.5"/>` +
+      limb(shX, shY, elbX, elbY, 10, '#e2e8f0') + limb(elbX, elbY, handX, handY, 9, '#cbd5e1') +
+      `<circle cx="${shX+20}" cy="${shY-12}" r="12" fill="#e2e8f0"/>` + joint(shX, shY, 5, glowColor) + joint(hipX, hipY, 4.5);
+  } else if (exId === 'plank') {
+    const b = Math.sin(p * Math.PI) * 2;
+    bodyHtml = limb(75, 220, 175, 166 - b, 13, '#64748b') + limb(175, 166 - b, 278, 162 - b, 16, '#94a3b8') +
+      `<line x1="183" y1="${169-b}" x2="270" y2="${165-b}" stroke="${glowColor}" stroke-width="10" stroke-linecap="round" opacity="${0.35 + p*0.45}"/>` +
+      limb(278, 162 - b, 282, 220, 10, '#e2e8f0') + limb(282, 220, 318, 220, 9, '#e2e8f0') +
+      `<circle cx="302" cy="${158-b}" r="12" fill="#e2e8f0"/>` + joint(175, 166 - b, 5, glowColor);
+  } else if (exId === 'leg_raises') {
+    const a = (15 + p * 70) * Math.PI / 180;
+    bodyHtml = '<rect x="65" y="220" width="265" height="5" rx="2.5" fill="#1e293b"/>' +
+      limb(105, 214, 175, 214, 16, '#94a3b8') +
+      `<line x1="120" y1="211" x2="170" y2="211" stroke="${glowColor}" stroke-width="9" stroke-linecap="round" opacity="0.6"/>` +
+      limb(175, 214, 175 + Math.cos(a)*115, 214 - Math.sin(a)*115, 12, '#e2e8f0') +
+      '<circle cx="82" cy="211" r="12" fill="#e2e8f0"/>' + joint(175, 214, 5, glowColor);
+  } else if (exId === 'squats') {
+    propHtml = '<path d="M125 168 H162 V224 M128 168 V224" stroke="#334155" stroke-width="3" fill="none"/>';
+    const kneeX = 228 + p * 14, kneeY = 172 + p * 6;
+    const hipX = 206 - p * 44, hipY = 124 + p * 46;
+    const shX = 210 - p * 22, shY = 66 + p * 48;
+    bodyHtml = limb(215, 221, kneeX, kneeY, 12, '#cbd5e1') + limb(kneeX, kneeY, hipX, hipY, 14, '#e2e8f0') +
+      `<line x1="${kneeX-4}" y1="${kneeY-4}" x2="${hipX+4}" y2="${hipY+4}" stroke="${glowColor}" stroke-width="10" stroke-linecap="round" opacity="0.5"/>` +
+      limb(hipX, hipY, shX, shY, 16, '#94a3b8') + limb(shX, shY, 225 + p*38, 115 - p*8, 9, '#cbd5e1') +
+      `<circle cx="${shX+4}" cy="${shY-18}" r="12" fill="#e2e8f0"/>` + joint(hipX, hipY, 5, glowColor);
+  } else if (exId === 'glute_bridges') {
+    const hipY = 214 - p * 44;
+    bodyHtml = '<rect x="70" y="220" width="240" height="5" rx="2.5" fill="#1e293b"/>' +
+      limb(110, 214, 176, hipY, 16, '#94a3b8') + limb(176, hipY, 232, 166, 14, '#e2e8f0') +
+      limb(232, 166, 265, 220, 12, '#cbd5e1') + `<circle cx="176" cy="${hipY}" r="11" fill="${glowColor}" opacity="0.5"/>` +
+      '<circle cx="88" cy="211" r="12" fill="#e2e8f0"/>';
+  } else if (exId === 'bird_dogs') {
+    bodyHtml = limb(155, 158, 155, 220, 12, '#64748b') + limb(245, 158, 245, 220, 10, '#64748b') +
+      limb(155, 158, 245, 158, 16, '#94a3b8') +
+      `<line x1="163" y1="158" x2="237" y2="158" stroke="${glowColor}" stroke-width="9" stroke-linecap="round" opacity="0.55"/>` +
+      limb(155, 158, 155 - p*75, 218 - p*60, 12, '#e2e8f0') + limb(245, 158, 245 + p*68, 215 - p*57, 10, '#e2e8f0') +
+      '<circle cx="267" cy="152" r="12" fill="#e2e8f0"/>';
+  } else if (exId === 'jumping_jacks') {
+    const jumpY = p * 12, spread = p * 34, cx = 200;
+    const hipY = 136 - jumpY, shY = 82 - jumpY;
+    const armAngle = (-75 + p * 150) * Math.PI / 180;
+    bodyHtml = limb(cx-8, hipY, cx - 10 - spread, 220 - jumpY, 12, '#e2e8f0') +
+      limb(cx+8, hipY, cx + 10 + spread, 220 - jumpY, 12, '#e2e8f0') +
+      `<rect x="${cx-14}" y="${shY}" width="28" height="${hipY-shY+4}" rx="10" fill="#94a3b8"/>` +
+      limb(cx-13, shY+4, cx - 14 - Math.cos(armAngle)*46, shY - Math.sin(armAngle)*46, 9, '#cbd5e1') +
+      limb(cx+13, shY+4, cx + 14 + Math.cos(armAngle)*46, shY - Math.sin(armAngle)*46, 9, '#cbd5e1') +
+      `<circle cx="${cx}" cy="${shY-18}" r="12" fill="#e2e8f0"/>`;
+  } else if (exId === 'mountain_climbers') {
+    const kx = 145 + p * 82, ky = 192 - p * 32;
+    bodyHtml = limb(178, 148, 82, 220, 12, '#64748b') + limb(178, 148, 278, 142, 16, '#94a3b8') +
+      `<line x1="184" y1="152" x2="270" y2="146" stroke="${glowColor}" stroke-width="9" stroke-linecap="round" opacity="0.5"/>` +
+      limb(178, 148, kx, ky, 13, '#e2e8f0') + limb(kx, ky, 95 + p*95, 220 - p*16, 11, '#e2e8f0') +
+      limb(278, 142, 284, 220, 10, '#cbd5e1') + '<circle cx="300" cy="134" r="12" fill="#e2e8f0"/>';
+  } else if (exId === 'flutter_kicks') {
+    const a1 = (18 + p * 22) * Math.PI / 180, a2 = (40 - p * 22) * Math.PI / 180;
+    bodyHtml = '<rect x="65" y="220" width="265" height="5" rx="2.5" fill="#1e293b"/>' +
+      limb(105, 214, 175, 214, 16, '#94a3b8') +
+      `<line x1="120" y1="211" x2="170" y2="211" stroke="${glowColor}" stroke-width="9" stroke-linecap="round" opacity="0.6"/>` +
+      limb(175, 214, 175 + Math.cos(a2)*112, 214 - Math.sin(a2)*112, 11, '#64748b') +
+      limb(175, 214, 175 + Math.cos(a1)*112, 214 - Math.sin(a1)*112, 12, '#e2e8f0') +
+      '<circle cx="82" cy="211" r="12" fill="#e2e8f0"/>';
+  } else if (exId === 'reverse_lunges') {
+    const hipX = 212 - p * 14, hipY = 126 + p * 44;
+    const shX = hipX + 2, shY = hipY - 58;
+    bodyHtml = limb(hipX, hipY, 208 - p*42, 174 + p*42, 12, '#64748b') +
+      limb(208 - p*42, 174 + p*42, 205 - p*75, 221, 11, '#64748b') +
+      limb(hipX, hipY, 235 + p*6, 174 + p*4, 14, '#e2e8f0') +
+      limb(235 + p*6, 174 + p*4, 235, 221, 12, '#cbd5e1') +
+      limb(hipX, hipY, shX, shY, 16, '#94a3b8') + `<circle cx="${shX}" cy="${shY-18}" r="12" fill="#e2e8f0"/>`;
+  } else if (exId === 'side_plank') {
+    const pulse = Math.sin(p * Math.PI) * 3;
+    bodyHtml = limb(95, 218, 185, 172 - pulse, 13, '#94a3b8') + limb(185, 172 - pulse, 265, 152 - pulse, 17, '#cbd5e1') +
+      `<line x1="191" y1="${176-pulse}" x2="259" y2="${156-pulse}" stroke="${glowColor}" stroke-width="10" stroke-linecap="round" opacity="${0.4 + p*0.45}"/>` +
+      limb(265, 152 - pulse, 265, 218, 10, '#e2e8f0') + limb(265, 218, 297, 218, 9, '#e2e8f0') +
+      `<circle cx="287" cy="${144-pulse}" r="12" fill="#e2e8f0"/>`;
+  }
+
+  svgEl.innerHTML = baseFloor + propHtml + bodyHtml;
+}
+
+
+
+
+let animTime = 0, lastTs = null;
+function animLoop(ts) {
+  if (!lastTs) lastTs = ts;
+  const dt = (ts - lastTs) / 1000;
+  lastTs = ts;
+  if (!uiState.paused && !playerState.paused) animTime += dt * uiState.speed;
+
+  const cycle = (Math.sin(animTime * 2.4 - Math.PI / 2) + 1) / 2;
+  const isExhaling = Math.cos(animTime * 2.4 - Math.PI / 2) < 0;
+
+  const mainSvg = document.getElementById('anatomySvg');
+  if (mainSvg) renderAthleteSVG(mainSvg, uiState.activeExId, cycle);
+
+  const breathEl = document.getElementById('breathPill');
+  if (breathEl) {
+    breathEl.textContent = isExhaling ? 'TH\u1ede RA (Si\u1ebft c\u01a1)' : 'H\u00cdT V\u00c0O (Gi\u00e3n c\u01a1)';
+    breathEl.style.color = isExhaling ? '#10b981' : '#38bdf8';
+  }
+
+  if (playerState.open && playerState.currentExId) {
+    const pSvg = document.getElementById('playerSvg');
+    if (pSvg) renderAthleteSVG(pSvg, playerState.currentExId, cycle);
+    const pBreath = document.getElementById('playerBreathPill');
+    if (pBreath) {
+      pBreath.textContent = isExhaling ? 'TH\u1ede RA' : 'H\u00cdT V\u00c0O';
+      pBreath.style.color = isExhaling ? '#10b981' : '#38bdf8';
+    }
+  }
+  requestAnimationFrame(animLoop);
+}
+
+function setSpeed(spd) {
+  uiState.speed = spd;
+  document.querySelectorAll('.speed-btn').forEach(b => b.classList.toggle('active', parseFloat(b.dataset.speed) === spd));
+}
+
+function toggleAnimPause() {
+  uiState.paused = !uiState.paused;
+  document.getElementById('pauseAnimBtn').textContent = uiState.paused ? '\u25b6 Ti\u1ebfp t\u1ee5c' : '\u23f8 T\u1ea1m d\u1eebng';
+  document.getElementById('animStatusLabel').textContent = uiState.paused ? '\u275a\u275a T\u1ea1m d\u1eebng' : '\u25cf \u0110ang ch\u1ea1y';
+}
+
+function selectExercisePreview(exId, scrollToSim = false) {
+  uiState.activeExId = exId;
+  const ex = EXERCISES[exId] || EXERCISES.incline_pushup;
+  const tag = document.getElementById('muscleTag');
+  tag.textContent = ex.muscle;
+  tag.style.color = ex.color;
+  tag.style.background = ex.color + '22';
+
+  document.getElementById('guideTitle').textContent = ex.name;
+  document.getElementById('guideTarget').textContent = 'Nh\u1ecbp \u0111\u1ed9: ' + ex.tempo;
+  document.getElementById('guideCues').innerHTML = ex.cues.map(c => '<li>' + c + '</li>').join('');
+  document.getElementById('guideJointNote').textContent = ex.jointNote;
+
+  document.querySelectorAll('.ex-chip').forEach(ch => ch.classList.toggle('active', ch.dataset.id === exId));
+  document.querySelectorAll('.workout-item').forEach(wi => wi.classList.toggle('active-preview', wi.dataset.exid === exId));
+
+  if (scrollToSim && window.innerWidth <= 960 && window.innerHeight > window.innerWidth) {
+    document.getElementById('simSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+
+
+
+function switchView(viewName, btn) {
+  document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('view-' + viewName).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function renderAllUI() {
+  const count = cloudState.completedDays.length;
+  const pct = Math.round((count / 28) * 100);
+
+  let rank = 'T\u00e2n Binh (Recruit)';
+  if (count >= 24) rank = 'Chi\u1ebfn Binh B\u1ec1n B\u1ec9 (Iron Veteran)';
+  else if (count >= 14) rank = 'Ti\u1ec3u \u0110\u1ed9i Tr\u01b0\u1edfng (Squad Leader)';
+  else if (count >= 7) rank = 'Binh Nh\u1ea5t (Private First Class)';
+
+  document.getElementById('headerSubtitle').textContent = 'Chu k\u1ef3 #' + cloudState.currentCycle + ' \u2022 Beginner \u2022 ' + CURRENT_DEVICE;
+  document.getElementById('cycleHeading').textContent = 'Chu K\u1ef3 #' + cloudState.currentCycle + ' \u2022 L\u1ed9 Tr\u00ecnh Beginner 28 Ng\u00e0y';
+  document.getElementById('cycleSubHeading').textContent = 'B\u1eaft \u0111\u1ea7u: ' + (cloudState.cycleStartDate || 'H\u00f4m nay') + ' \u2022 C\u1ea5p b\u1eadc: ' + rank;
+  document.getElementById('progressPercent').textContent = pct + '%';
+  document.getElementById('progressCount').textContent = count + '/28 Ng\u00e0y';
+
+  const ring = document.getElementById('progressRing');
+  ring.style.strokeDashoffset = 125.6 - (pct / 100) * 125.6;
+
+  const sugDay = SCHEDULE[cloudState.suggestedDay - 1];
+  document.getElementById('suggestedText').textContent = sugDay
+    ? ('Ng\u00e0y ' + sugDay.day + ' (' + sugDay.dow + ') \u2013 ' + sugDay.title)
+    : '\u0110\u00e3 ho\u00e0n th\u00e0nh chu k\u1ef3!';
+
+  renderDaysGrid();
+  renderDayDetail();
+  renderMetricsTable();
+  renderHistoryTables();
+}
+
+function jumpToSuggested() {
+  uiState.selectedDay = cloudState.suggestedDay || 1;
+  uiState.selectedWeek = Math.ceil(uiState.selectedDay / 7);
+  renderDaysGrid();
+  renderDayDetail();
+}
+
+function selectWeek(w) {
+  uiState.selectedWeek = w;
+  const start = (w - 1) * 7 + 1;
+  if (uiState.selectedDay < start || uiState.selectedDay > w * 7) uiState.selectedDay = start;
+  renderDaysGrid();
+  renderDayDetail();
+}
+
+function selectDay(d) {
+  uiState.selectedDay = d;
+  uiState.selectedWeek = Math.ceil(d / 7);
+  renderDaysGrid();
+  renderDayDetail();
+}
+
+function renderDaysGrid() {
+  document.querySelectorAll('.week-tab').forEach((t, i) => t.classList.toggle('active', i + 1 === uiState.selectedWeek));
+  const start = (uiState.selectedWeek - 1) * 7 + 1;
+  const weekDays = SCHEDULE.slice(start - 1, start + 6);
+
+  document.getElementById('daysGrid').innerHTML = weekDays.map(d => {
+    const isSel = d.day === uiState.selectedDay;
+    const isDone = cloudState.completedDays.includes(d.day);
+    const bClass = d.type === 'rest' ? 'badge-rest' : (d.type === 'test' ? 'badge-test' : 'badge-train');
+    const bLbl = d.type === 'rest' ? 'NGH\u1ec8' : (d.type === 'test' ? 'TEST' : 'T\u1eacP');
+    return `<div class="day-tile ${isSel ? 'selected' : ''} ${isDone ? 'completed' : ''}" onclick="selectDay(${d.day})"><div class="day-dow">${d.dow}</div><div class="day-num">N${d.day}</div><span class="day-badge ${bClass}">${bLbl}</span></div>`;
+  }).join('');
+}
+
+function renderDayDetail() {
+  const d = SCHEDULE[uiState.selectedDay - 1];
+  const container = document.getElementById('dayDetailContainer');
+  const isDone = cloudState.completedDays.includes(d.day);
+
+  const toggleBtn = isDone
+    ? `<button class="btn-success" onclick="toggleCloudDayComplete(${d.day}, false)">\u2713 \u0110\u00e3 l\u01b0u tr\u00ean Sheets</button>`
+    : `<button class="btn-icon" onclick="toggleCloudDayComplete(${d.day}, true)">\u25cb \u0110\u00e1nh d\u1ea5u xong</button>`;
+
+  if (d.type === 'train') {
+    selectExercisePreview(d.items[0].exId, false);
+    const itemsHtml = d.items.map((it, idx) => {
+      const ex = EXERCISES[it.exId];
+      return `<div class="workout-item ${ex.id === uiState.activeExId ? 'active-preview' : ''}" data-exid="${ex.id}" onclick="selectExercisePreview('${ex.id}', true)"><div class="wi-left"><div class="wi-num">${idx + 1}</div><div><div class="wi-name">${ex.name}</div><div class="wi-sub">${ex.muscle} \u2022 B\u1ea5m xem h\u00ecnh \u0111\u1ed9ng</div></div></div><div class="wi-right"><div class="wi-target">${it.sets} hi\u1ec7p \u00d7 ${it.target} ${it.unit}</div><div class="wi-rest">Ngh\u1ec9: ${it.rest}s</div></div></div>`;
+    }).join('');
+
+    container.innerHTML = `<div class="day-detail-header"><div class="day-detail-title"><h3>Ng\u00e0y ${d.day} (${d.dow}) \u2022 ${d.title}</h3><p>${d.subtitle}</p></div><div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn-primary" onclick="startWorkoutPlayer(${d.day})">\u25b6 B\u1eaeT \u0110\u1ea6U T\u1eacP NGAY</button>${toggleBtn}</div></div><div class="workout-list">${itemsHtml}</div>`;
+  } else if (d.type === 'test') {
+    selectExercisePreview('incline_pushup', false);
+    const tData = cloudState.tests[d.day] || { push: '', plank: '' };
+    container.innerHTML = `<div class="day-detail-header"><div class="day-detail-title"><h3>Ng\u00e0y ${d.day} (${d.dow}) \u2022 ${d.title}</h3><p>${d.subtitle}</p></div>${toggleBtn}</div><div class="form-grid"><div class="field-box" style="background:var(--bg-panel); padding:13px; border-radius:12px; border:1px solid var(--border-bright);"><label style="color:var(--accent-gold);">1. Max Incline Push-ups (S\u1ed1 l\u1ea7n li\u00ean t\u1ee5c)</label><input type="number" id="testPushInp" class="field-input" value="${tData.push}" placeholder="Nh\u1eadp s\u1ed1 c\u00e1i..."></div><div class="field-box" style="background:var(--bg-panel); padding:13px; border-radius:12px; border:1px solid var(--border-bright);"><label style="color:var(--accent-gold);">2. Max Plank Hold (S\u1ed1 gi\u00e2y gi\u1eef chu\u1ea9n)</label><div style="display:flex; gap:6px;"><input type="number" id="testPlankInp" class="field-input" value="${tData.plank}" placeholder="S\u1ed1 gi\u00e2y..."><button class="btn-icon" id="swBtn" onclick="toggleTestStopwatch()">\u23f1 B\u1ea5m gi\u1edd</button></div></div></div><div style="margin-top:14px; display:flex; justify-content:flex-end;"><button class="btn-primary" onclick="saveCloudTest(${d.day})">\u2601\ufe0f L\u01b0u K\u1ebft Qu\u1ea3 Test L\u00ean Google Sheets</button></div>`;
+  } else {
+    container.innerHTML = `<div class="day-detail-header"><div class="day-detail-title"><h3>Ng\u00e0y ${d.day} (${d.dow}) \u2022 ${d.title}</h3><p>${d.subtitle}</p></div>${toggleBtn}</div><div style="background:var(--bg-panel); border:1px dashed var(--border-bright); border-radius:12px; padding:18px; text-align:center;"><p style="font-size:13.5px; color:var(--text-muted); margin-bottom:14px;">${d.restAdvice}</p><button class="btn-success" onclick="toggleCloudDayComplete(${d.day}, true)">\u2713 X\u00e1c nh\u1eadn \u0111\u00e3 ngh\u1ec9 ph\u1ee5c h\u1ed3i</button></div>`;
+  }
+}
+
+async function toggleCloudDayComplete(dayNum, completed, durationSec = 0) {
+  const d = SCHEDULE[dayNum - 1];
+  let totalSets = 0, summaryParts = [], volParts = [];
+  if (d.items) {
+    d.items.forEach(it => {
+      totalSets += it.sets;
+      summaryParts.push(EXERCISES[it.exId].shortName);
+      volParts.push(it.sets + 'x' + it.target + ' ' + it.unit);
+    });
+  } else {
+    summaryParts.push(d.type === 'test' ? 'Test Day' : 'Ngh\u1ec9 ph\u1ee5c h\u1ed3i');
+  }
+
+  if (completed && !cloudState.completedDays.includes(dayNum)) cloudState.completedDays.push(dayNum);
+  if (!completed) cloudState.completedDays = cloudState.completedDays.filter(x => x !== dayNum);
+  safeSet(CACHE_KEY, JSON.stringify(cloudState));
+  renderAllUI();
+
+  const payload = {
+    dayNum, title: d.title, summary: summaryParts.join(' + '),
+    totalSets, totalVolume: volParts.join(' | '), durationSec, completed, device: CURRENT_DEVICE
+  };
+
+  setSyncStatus('syncing', '\u0110ang l\u01b0u Sheets...');
+  try {
+    const res = await runServer('saveWorkoutSession', payload);
+    if (res && res.ok) {
+      cloudState = res;
+      safeSet(CACHE_KEY, JSON.stringify(cloudState));
+      setSyncStatus('ok', '\u0110\u00e3 \u0111\u1ed3ng b\u1ed9 Sheets');
+      showToast('\u2713 \u0110\u00e3 l\u01b0u ti\u1ebfn \u0111\u1ed9 Ng\u00e0y ' + dayNum + ' l\u00ean Google Sheets');
+      renderAllUI();
+    }
+  } catch (e) {
+    enqueueOfflineAction('saveWorkoutSession', payload);
+    setSyncStatus('error', 'L\u01b0u t\u1ea1m (T\u1ef1 \u0111\u1ea9y khi c\u00f3 m\u1ea1ng)');
+    showToast('\u0110\u00e3 l\u01b0u t\u1ea1m tr\u00ean m\u00e1y. S\u1ebd t\u1ef1 \u0111\u1ed3ng b\u1ed9 khi c\u00f3 m\u1ea1ng!');
+  }
+}
+
+async function saveCloudTest(dayNum) {
+  const pushVal = document.getElementById('testPushInp').value;
+  const plankVal = document.getElementById('testPlankInp').value;
+  const payload = { dayNum, push: pushVal, plank: plankVal, device: CURRENT_DEVICE };
+  setSyncStatus('syncing', '\u0110ang l\u01b0u Test...');
+  try {
+    const res = await runServer('saveTestRecord', payload);
+    if (res && res.ok) {
+      cloudState = res;
+      await toggleCloudDayComplete(dayNum, true, 0);
+      showToast('\ud83c\udfc6 \u0110\u00e3 l\u01b0u k\u1ef7 l\u1ee5c Test Day l\u00ean Google Sheets!');
+    }
+  } catch (e) {
+    enqueueOfflineAction('saveTestRecord', payload);
+    setSyncStatus('error', 'L\u01b0u t\u1ea1m (Ch\u1edd m\u1ea1ng)');
+  }
+}
+
+async function submitBodyMetrics() {
+  const weight = document.getElementById('inpWeight').value;
+  const waist = document.getElementById('inpWaist').value;
+  const fatigue = document.getElementById('inpFatigue').value;
+  const painNote = document.getElementById('inpPain').value;
+
+  if (!weight && !waist && !painNote) {
+    showToast('\u26a0\ufe0f Vui l\u00f2ng nh\u1eadp \u00edt nh\u1ea5t 1 th\u00f4ng tin tr\u01b0\u1edbc khi l\u01b0u.');
+    return;
+  }
+
+  const payload = { dayNum: uiState.selectedDay, weight, waist, fatigue, painNote, device: CURRENT_DEVICE };
+  setSyncStatus('syncing', '\u0110ang l\u01b0u ch\u1ec9 s\u1ed1...');
+  try {
+    const res = await runServer('saveBodyMetrics', payload);
+    if (res && res.ok) {
+      cloudState = res;
+      document.getElementById('inpPain').value = '';
+      setSyncStatus('ok', '\u0110\u00e3 l\u01b0u ch\u1ec9 s\u1ed1');
+      showToast('\u2713 \u0110\u00e3 l\u01b0u c\u00e2n n\u1eb7ng & th\u1ec3 tr\u1ea1ng l\u00ean Google Sheets!');
+      renderMetricsTable();
+    }
+  } catch (e) {
+    enqueueOfflineAction('saveBodyMetrics', payload);
+    setSyncStatus('error', 'L\u01b0u t\u1ea1m (Ch\u1edd m\u1ea1ng)');
+  }
+}
+
+async function triggerDriveBackup() {
+  setSyncStatus('syncing', '\u0110ang sao l\u01b0u Drive...');
+  try {
+    const res = await runServer('createDriveBackup', CURRENT_DEVICE);
+    if (res && res.ok) {
+      setSyncStatus('ok', '\u0110\u00e3 sao l\u01b0u Drive');
+      showToast('\u2601\ufe0f \u0110\u00e3 t\u1ea1o b\u1ea3n sao l\u01b0u ' + res.fileName + ' tr\u00ean Google Drive!');
+    }
+  } catch (e) {
+    setSyncStatus('error', 'L\u1ed7i sao l\u01b0u Drive');
+  }
+}
+
+async function archiveAndStartNewCycle() {
+  if (!confirm('X\u00e1c nh\u1eadn ch\u1ed1t k\u1ebft qu\u1ea3 Chu k\u1ef3 hi\u1ec7n t\u1ea1i v\u00e0o L\u1ecbch s\u1eed v\u00e0 b\u1eaft \u0111\u1ea7u Chu k\u1ef3 28 ng\u00e0y m\u1edbi?')) return;
+  setSyncStatus('syncing', '\u0110ang ch\u1ed1t chu k\u1ef3...');
+  try {
+    const res = await runServer('startNewCycleArchive', CURRENT_DEVICE);
+    if (res && res.ok) {
+      cloudState = res;
+      uiState.selectedDay = 1;
+      uiState.selectedWeek = 1;
+      setSyncStatus('ok', '\u0110\u00e3 m\u1edf Chu k\u1ef3 m\u1edbi');
+      showToast('\ud83c\udf89 \u0110\u00e3 l\u01b0u Chu k\u1ef3 c\u0169 v\u00e0 m\u1edf Chu k\u1ef3 #' + res.currentCycle + '!');
+      renderAllUI();
+    }
+  } catch (e) {
+    setSyncStatus('error', 'L\u1ed7i chuy\u1ec3n chu k\u1ef3');
+  }
+}
+
+function renderMetricsTable() {
+  const tbody = document.getElementById('metricsTableBody');
+  if (!cloudState.metricsList || !cloudState.metricsList.length) return;
+  tbody.innerHTML = cloudState.metricsList.map(m =>
+    `<tr><td>${m.dateStr}</td><td>CK#${m.cycle} - N${m.day}</td><td style="color:var(--accent-gold); font-weight:700;">${m.weight ? m.weight + ' kg' : '-'}</td><td style="color:var(--accent-cyan); font-weight:700;">${m.waist ? m.waist + ' cm' : '-'}</td><td>${m.fatigue || '-'}</td><td>${m.painNote || '-'}</td></tr>`
+  ).join('');
+}
+
+function renderHistoryTables() {
+  const hBody = document.getElementById('cycleHistoryBody');
+  if (cloudState.cycleHistory && cloudState.cycleHistory.length) {
+    hBody.innerHTML = cloudState.cycleHistory.map(h =>
+      `<tr><td style="font-weight:800; color:var(--accent-gold);">CK#${h.cycle}</td><td>${h.startDate} \u2192 ${h.endDate}</td><td style="color:var(--accent-emerald); font-weight:700;">${h.completedDays}</td><td>${h.startWeight || '?'}\u2192${h.endWeight || '?'}kg</td><td>${h.startWaist || '?'}\u2192${h.endWaist || '?'}cm</td><td>${h.bestPush ? h.bestPush + ' c\u00e1i' : '-'}</td><td>${h.bestPlank ? h.bestPlank + 's' : '-'}</td></tr>`
+    ).join('');
+  }
+
+  const wBody = document.getElementById('workoutLogsBody');
+  if (cloudState.workoutLogs && cloudState.workoutLogs.length) {
+    wBody.innerHTML = cloudState.workoutLogs.map(w =>
+      `<tr><td>${w.dateStr}</td><td>CK#${w.cycle} - N${w.day}</td><td style="font-weight:700;">${w.summary}</td><td>${w.totalVolume || '-'}</td><td>${w.durationSec ? Math.round(w.durationSec/60) + ' ph\u00fat' : 'X\u00e1c nh\u1eadn nhanh'}</td><td style="color:var(--accent-cyan);">${w.device}</td></tr>`
+    ).join('');
+  }
+}
+
+let swInt = null, swSec = 0;
+function toggleTestStopwatch() {
+  const btn = document.getElementById('swBtn');
+  const inp = document.getElementById('testPlankInp');
+  if (swInt) {
+    clearInterval(swInt); swInt = null;
+    releaseWakeLock();
+    btn.textContent = '\u23f1 B\u1ea5m gi\u1edd';
+    playBeep(660, 0.14);
+  } else {
+    swSec = 0; inp.value = 0;
+    requestWakeLock();
+    playBeep(880, 0.12);
+    btn.textContent = '\u23f9 D\u1eebng (0s)';
+    swInt = setInterval(() => {
+      swSec++; inp.value = swSec;
+      btn.textContent = '\u23f9 D\u1eebng (' + swSec + 's)';
+    }, 1000);
+  }
+}
+
+// ============================================================================
+
+
+let playerState = { open: false, paused: false, dayNum: 1, queue: [], stepIdx: 0, timer: 0, intervalId: null, currentExId: 'incline_pushup', startTimeMs: 0 };
+
+function startWorkoutPlayer(dayNum) {
+  const d = SCHEDULE[dayNum - 1];
+  if (!d || d.type !== 'train') return;
+  const queue = [{
+    mode: 'warmup', exId: 'jumping_jacks',
+    badge: 'KH\u1edeI \u0110\u1ed8NG L\u00c0M N\u00d3NG KH\u1edaP',
+    title: 'Xoay kh\u1edbp c\u1ed5 tay, vai, h\u00f4ng & n\u00e2ng g\u1ed1i nh\u1eb9',
+    sub: 'Chu\u1ea9n b\u1ecb d\u1ecbch kh\u1edbp trong 60 gi\u00e2y',
+    tip: 'Xoay tr\u00f2n nh\u1eb9 nh\u00e0ng t\u1eebng kh\u1edbp, h\u00edt s\u00e2u th\u1edf ch\u1eadm.',
+    duration: 60
+  }];
+
+  d.items.forEach((it, exIdx) => {
+    const ex = EXERCISES[it.exId];
+    for (let s = 1; s <= it.sets; s++) {
+      queue.push({
+        mode: ex.type === 'time' ? 'work_time' : 'work_reps',
+        exId: it.exId,
+        badge: 'B\u00c0I ' + (exIdx + 1) + '/' + d.items.length + ' \u2022 HI\u1ec6P ' + s + '/' + it.sets,
+        title: ex.name,
+        sub: 'M\u1ee5c ti\u00eau: ' + it.target + ' ' + it.unit + ' \u2022 ' + ex.tempo,
+        tip: ex.cues[0],
+        duration: ex.type === 'time' ? it.target : 0
+      });
+      if (!(exIdx === d.items.length - 1 && s === it.sets)) {
+        const nextExId = (s < it.sets) ? it.exId : d.items[exIdx + 1].exId;
+        const restTime = (s < it.sets) ? it.rest : 75;
+        queue.push({
+          mode: 'rest', exId: nextExId,
+          badge: 'NGH\u1ec8 PH\u1ee4C H\u1ed2I (' + restTime + ' GI\u00c2Y)',
+          title: 'Ti\u1ebfp theo: ' + EXERCISES[nextExId].shortName,
+          sub: 'Th\u1ea3 l\u1ecfng vai, \u0111i\u1ec1u h\u00f2a nh\u1ecbp th\u1edf',
+          tip: EXERCISES[nextExId].jointNote,
+          duration: restTime
+        });
+      }
+    }
+  });
+
+  playerState = { open: true, paused: false, dayNum, queue, stepIdx: 0, timer: 0, intervalId: null, currentExId: queue[0].exId, startTimeMs: Date.now() };
+  document.getElementById('playerModal').classList.add('open');
+  requestWakeLock();
+  playBeep(880, 0.14);
+  renderPlayerStep();
+}
+
+function renderPlayerStep() {
+  if (playerState.intervalId) { clearInterval(playerState.intervalId); playerState.intervalId = null; }
+  const step = playerState.queue[playerState.stepIdx];
+  if (!step) { finishWorkoutPlayer(); return; }
+
+  playerState.paused = false;
+  playerState.currentExId = step.exId;
+  const ex = EXERCISES[step.exId];
+  const totalSteps = playerState.queue.length;
+  const pct = Math.round(((playerState.stepIdx + 1) / totalSteps) * 100);
+
+  document.getElementById('playerPhaseBadge').textContent = step.badge;
+  document.getElementById('playerStepCount').textContent = 'B\u01b0\u1edbc ' + (playerState.stepIdx + 1) + '/' + totalSteps;
+  document.getElementById('playerProgressFill').style.width = pct + '%';
+  document.getElementById('playerMuscleTag').textContent = ex.muscle;
+  document.getElementById('playerMuscleTag').style.color = ex.color;
+  document.getElementById('playerExName').textContent = step.title;
+  document.getElementById('playerTargetText').textContent = step.sub;
+  document.getElementById('playerTipText').textContent = step.tip;
+
+  const timerEl = document.getElementById('playerTimerDisplay');
+  const actionsEl = document.getElementById('playerActions');
+
+  if (step.mode === 'work_reps') {
+    timerEl.textContent = 'T\u1eacP THEO NH\u1ecaP';
+    timerEl.style.fontSize = '28px';
+    timerEl.style.color = '#10b981';
+    actionsEl.innerHTML = '<button class="btn-player" style="background:var(--accent-emerald); color:#052e16;" onclick="nextPlayerStep()">\u2713 \u0110\u00e3 xong hi\u1ec7p n\u00e0y</button>';
+  } else {
+    playerState.timer = step.duration;
+    timerEl.style.fontSize = '50px';
+    timerEl.style.color = step.mode === 'rest' ? '#38bdf8' : '#f59e0b';
+    updateTimerText();
+    actionsEl.innerHTML = `
+      <button class="btn-player" id="pPauseBtn" style="background:var(--bg-panel); border:1px solid var(--border-bright); color:var(--text-main);" onclick="togglePlayerPause()">\u23f8 T\u1ea1m d\u1eebng</button>
+      <button class="btn-player" style="background:var(--bg-panel); border:1px solid var(--border-bright); color:var(--text-main);" onclick="playerState.timer+=10; updateTimerText();">+10 gi\u00e2y</button>
+      <button class="btn-player" style="background:var(--accent-emerald); color:#052e16;" onclick="nextPlayerStep()">Ti\u1ebfp theo \u25b8</button>
+    `;
+    playerState.intervalId = setInterval(() => {
+      if (playerState.paused) return;
+      playerState.timer--;
+      updateTimerText();
+      if (playerState.timer <= 3 && playerState.timer > 0) playBeep(660, 0.08);
+      if (playerState.timer <= 0) {
+        clearInterval(playerState.intervalId); playerState.intervalId = null;
+        playBeep(980, 0.22);
+        nextPlayerStep();
+      }
+    }, 1000);
+  }
+}
+
+function togglePlayerPause() {
+  playerState.paused = !playerState.paused;
+  const btn = document.getElementById('pPauseBtn');
+  if (btn) btn.textContent = playerState.paused ? '\u25b6 Ti\u1ebfp t\u1ee5c' : '\u23f8 T\u1ea1m d\u1eebng';
+}
+
+function updateTimerText() {
+  const s = Math.max(0, playerState.timer);
+  document.getElementById('playerTimerDisplay').textContent =
+    String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+function nextPlayerStep() {
+  playBeep(780, 0.1);
+  playerState.stepIdx++;
+  if (playerState.stepIdx >= playerState.queue.length) finishWorkoutPlayer();
+  else renderPlayerStep();
+}
+
+async function finishWorkoutPlayer() {
+  const elapsedSec = Math.max(60, Math.round((Date.now() - playerState.startTimeMs) / 1000));
+  const dNum = playerState.dayNum;
+  playBeep(880, 0.15);
+  setTimeout(() => playBeep(1174, 0.25), 160);
+  closePlayer();
+  await toggleCloudDayComplete(dNum, true, elapsedSec);
+}
+
+function closePlayer() {
+  if (playerState.intervalId) { clearInterval(playerState.intervalId); playerState.intervalId = null; }
+  playerState.open = false;
+  playerState.paused = false;
+  releaseWakeLock();
+  document.getElementById('playerModal').classList.remove('open');
+}
+
+
+
+
+document.getElementById('exChipsContainer').innerHTML = Object.values(EXERCISES).map(ex =>
+  `<button class="ex-chip ${ex.id === uiState.activeExId ? 'active' : ''}" data-id="${ex.id}" onclick="selectExercisePreview('${ex.id}', false)">${ex.shortName}</button>`
+).join('');
+
+renderAllUI();
+requestAnimationFrame(animLoop);
+syncFromCloud(false);
+
+</script>
+</body>
+</html>
