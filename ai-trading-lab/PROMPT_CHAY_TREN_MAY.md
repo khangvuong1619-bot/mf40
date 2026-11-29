@@ -32,7 +32,7 @@ Bạn đang chạy trên laptop Windows của tôi, thư mục `ai-trading-lab`.
 ### Ràng buộc bắt buộc
 - CHỈ tài khoản MT5 DEMO. Tuyệt đối không đăng nhập, không chuyển, không giao dịch tài khoản thật. Nếu không chắc tài khoản đang mở là demo thì dừng và báo tôi.
 - Không đọc, không hỏi, không ghi mật khẩu, API key hay số tài khoản. Không đọc file `.env`.
-- Không đụng tới thư mục `quant_bot_v1` hay bất kỳ thư mục nào ngoài `mf40`, trừ thư mục dữ liệu và `MQL5\Experts` của MT5.
+- Không đụng tới bất kỳ thư mục nào ngoài thư mục dự án này, trừ thư mục dữ liệu và `MQL5\Experts` của MT5.
 - Không sửa `config/nguong.json` và không nới ngưỡng rủi ro (1%/lệnh, lỗ ngày 2%).
 - Không sửa test để qua bài; test đỏ thì sửa code. Không bịa số liệu; thiếu dữ liệu thì ghi "không đủ dữ liệu".
 - Mọi báo cáo phải trung thực: chưa chạy thì nói chưa chạy; không kết luận "có lợi thế" nếu chưa đủ bằng chứng.

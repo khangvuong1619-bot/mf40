@@ -15,7 +15,7 @@
 ## Đã chạy trên laptop (theo báo cáo của phiên laptop, chưa commit)
 - Backtest 3 mã đã chạy; Sharpe tham khảo: XAUUSD ~0,55 (còn ~0,37 nếu áp swap), BTCUSD ~0,70 (còn ~0,62). CSV XAUUSD và USOIL thiếu nến thứ Sáu 27/11.
 - QUAN TRỌNG: backtest chạy khi specs/XAU-01.md và reports/dieu-kien-dung.md còn trống => kết quả chỉ là **thăm dò**, không phải kiểm chứng "viết trước". Cần điền ngưỡng, ghi rõ đã thấy kết quả thăm dò, rồi kiểm trên dữ liệu MỚI hoặc demo tiến về phía trước.
-- Thư mục MT5 Experts của máy có EA khác (AI_CENT_*, SweepH4_EA): không đụng.
+- Thư mục MT5 Experts của máy có EA khác của chủ máy: không đụng.
 
 ## Việc đang chờ chủ dự án quyết
 1. Commit reports/bao-cao-chay-may.md và reports/so-thu.md (không commit bien-dich-ea.log, data/*_chi_phi.txt; thêm vào .gitignore). Xóa thông tin cá nhân nếu có.
