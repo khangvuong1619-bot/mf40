@@ -21,7 +21,7 @@ python3 -m src.backtest_csv data/XAUUSD_D1.csv 3     # 3 bp mỗi chiều; thay 
 - So số lệnh, ngày vào/ra với Python. Lệch nhiều thì tìm nguyên nhân (giờ máy chủ, phí/spread, gap, cách MT5 tính ATR/SMA) **trước khi** chạy demo.
 
 ## 5. Chạy demo
-Gắn EA lên chart XAUUSD **D1** của tài khoản demo. EA tự từ chối nếu không phải demo hoặc khung khác D1. Dừng khẩn: tạo file `STOP.txt` trong thư mục `Common\Files` của MT5.
+Gắn EA lên chart XAUUSD **D1** của tài khoản demo. EA tự từ chối nếu không phải demo hoặc khung khác D1. Dừng khẩn: tạo file `STOP` trong thư mục `Common\Files` của MT5.
 Kỷ luật theo giáo trình: xem nhật ký mỗi tuần, so thực tế với backtest, và chỉ nghĩ tới bước tiếp theo sau **ít nhất 3 tháng** demo.
 
 ## Chưa làm (và vì sao)

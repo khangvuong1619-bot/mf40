@@ -16,13 +16,14 @@ input double AtrMult      = 3.0;      // SL = AtrMult * ATR
 input double DailyLossPct = 2.0;      // kill switch: lo ngay >= x% von dau ngay -> khoa lenh moi
 input int    MaxSpreadPts = 0;        // 0 = khong loc; >0: bo qua vao lenh neu spread (points) lon hon
 input long   MagicNumber  = 40010001; // tach lenh cua EA khoi lenh tay
-input string StopFile     = "STOP.txt"; // tao file nay trong thu muc Common\Files -> EA ngung mo lenh moi
+input string StopFile     = "STOP";   // tao file ten nay (khop config/nguong.json) trong Common\Files -> EA ngung mo lenh moi
 
 CTrade trade;
 int    hSma = INVALID_HANDLE, hAtr = INVALID_HANDLE;
 datetime lastBar = 0;
 int    dayKey = -1;
 double dayStartEquity = 0.0;
+bool   khoaHomNay = false;   // da cham tran lo ngay -> khoa lenh MOI het ngay (SL cua lenh dang co giu nguyen)
 
 //--- Chot an toan 1: chi chay tren tai khoan DEMO, khung D1 (fail-closed)
 int OnInit()
@@ -37,6 +38,11 @@ int OnInit()
       Print("XAU01: chi chay tren khung D1.");
       return INIT_FAILED;
      }
+   if(RiskPct <= 0.0 || RiskPct > 1.0)          // luat cung: toi da 1% moi lenh (AGENTS.md)
+     {
+      Print("XAU01: RiskPct phai trong (0; 1.0] -> tu choi chay.");
+      return INIT_FAILED;
+     }
    hSma = iMA(_Symbol, PERIOD_D1, SmaN, 0, MODE_SMA, PRICE_CLOSE);
    hAtr = iATR(_Symbol, PERIOD_D1, AtrN);
    if(hSma == INVALID_HANDLE || hAtr == INVALID_HANDLE)
@@ -45,6 +51,7 @@ int OnInit()
       return INIT_FAILED;
      }
    trade.SetExpertMagicNumber(MagicNumber);
+   lastBar = iTime(_Symbol, PERIOD_D1, 0);      // khoi dong giua phien: CHO nen D1 moi, khong vao lenh ngay
    Print("XAU01: khoi dong tren DEMO, ", _Symbol, ", risk ", RiskPct, "%");
    return INIT_SUCCEEDED;
   }
@@ -86,21 +93,32 @@ bool CoViThe(ulong &ticket)
    return false;
   }
 
-//--- Chot an toan 2: kill switch (file STOP hoac lo ngay >= tran)
-bool DangBiKhoa()
+//--- Chot an toan 2: kill switch. Kiem MOI TICK (khong chi luc vao lenh).
+//    Von dau ngay = equity o tick dau tien cua ngay may chu. Cham tran -> khoa lenh MOI het ngay; SL cu giu nguyen.
+void CapNhatKhoa()
   {
-   if(FileIsExist(StopFile, FILE_COMMON)) return true;
    MqlDateTime d; TimeToStruct(TimeCurrent(), d);
    int key = d.year * 1000 + d.day_of_year;
    double eq = AccountInfoDouble(ACCOUNT_EQUITY);
-   if(key != dayKey) { dayKey = key; dayStartEquity = eq; }
-   if(dayStartEquity <= 0.0 || eq <= 0.0) return true;      // so la -> dung
+   if(key != dayKey) { dayKey = key; dayStartEquity = eq; khoaHomNay = false; }
+   if(khoaHomNay) return;
+   if(dayStartEquity <= 0.0 || eq <= 0.0) { khoaHomNay = true; return; }   // so la -> dung (fail-closed)
    double loPct = (dayStartEquity - eq) / dayStartEquity * 100.0;
-   return (loPct >= DailyLossPct);
+   if(loPct >= DailyLossPct)
+     {
+      khoaHomNay = true;
+      PrintFormat("XAU01: KILL SWITCH - lo ngay %.2f%% >= %.2f%% -> khoa lenh moi het ngay.", loPct, DailyLossPct);
+     }
+  }
+
+bool DangBiKhoa()
+  {
+   return khoaHomNay || FileIsExist(StopFile, FILE_COMMON);
   }
 
 void OnTick()
   {
+   CapNhatKhoa();
    datetime bar0 = iTime(_Symbol, PERIOD_D1, 0);
    if(bar0 == 0 || bar0 == lastBar) return;   // chi xu ly 1 lan khi nen D1 moi mo (tin hieu tu nen DA DONG)
    lastBar = bar0;
@@ -125,6 +143,7 @@ void OnTick()
    if(MaxSpreadPts > 0 && SymbolInfoInteger(_Symbol, SYMBOL_SPREAD) > MaxSpreadPts) return;
    double slDist = AtrMult * atr[0];
    double sl = NormalizeDouble(ask - slDist, _Digits);
+   if(sl <= 0.0) { Print("XAU01: SL <= 0 -> bo qua."); return; }   // moi lenh phai co SL hop le
    double stopsLvl = SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL) * _Point;
    if(ask - sl < stopsLvl) { Print("XAU01: SL qua gan (stops level) -> bo qua."); return; }
 
