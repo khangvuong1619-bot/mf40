@@ -67,15 +67,15 @@ def chay(bars: list[dict], sma_n=200, atr_n=20, he_so_atr=3.0, phi_bp=3.0) -> li
         vua_ra = False
         if giu:
             ref = close[i - 1]                      # mốc tính lãi lỗ của hôm qua
-            if b["open"] <= sl:                     # gap qua SL: ra ở giá mở (không đẹp hơn thực tế)
+            if not muon_giu:                        # tín hiệu hết: thoát ở giá mở TRƯỚC (khớp EA: đóng khi nến mới mở)
+                rets[i] = b["open"] / ref - 1 - phi
+                giu = False
+            elif b["open"] <= sl:                   # gap qua SL: ra ở giá mở (không đẹp hơn thực tế)
                 rets[i] = b["open"] / ref - 1 - phi
                 giu, vua_ra = False, True
             elif b["low"] <= sl:
                 rets[i] = sl / ref - 1 - phi
                 giu, vua_ra = False, True
-            elif not muon_giu:                      # tín hiệu hết: ra ở giá mở
-                rets[i] = b["open"] / ref - 1 - phi
-                giu = False
             else:                                   # giữ tiếp
                 rets[i] = close[i] / ref - 1
         elif muon_giu:

@@ -68,3 +68,15 @@ def test_doc_csv_tab_va_phay(tmp_path):
     p2.write_text("<DATE>\t<OPEN>\t<HIGH>\t<LOW>\t<CLOSE>\n2026.01.01\t1\t2\t0.5\t1.5\n", encoding="utf-8")
     assert doc_csv(str(p1))[0]["close"] == 1.5
     assert doc_csv(str(p2))[0]["close"] == 1.5
+
+
+def test_tin_hieu_het_thoat_o_gia_mo_khong_bi_tinh_nham_la_dinh_sl():
+    """Lỗi Codex phát hiện: tín hiệu hết ở nến i-1, phiên i mở cao hơn SL rồi sập chạm SL.
+    EA đóng lệnh ngay khi nến mới mở, nên phải thoát ở GIÁ MỞ, không phải ở SL."""
+    def bar(o, h, l, c):
+        return {"time": "x", "open": o, "high": h, "low": l, "close": c}
+    b = [bar(10, 10.2, 9.8, 10), bar(10, 10.2, 9.8, 10), bar(10, 10.2, 9.8, 10), bar(10, 11.2, 9.9, 11),
+         bar(11, 12.2, 10.9, 12), bar(12, 13.2, 11.9, 13), bar(13, 14.2, 12.9, 14), bar(14, 15.2, 13.9, 15),
+         bar(15, 15.1, 13.4, 13.5), bar(13.6, 13.7, 5.0, 6.0)]
+    r = chay(b, sma_n=3, atr_n=2, he_so_atr=0.5, phi_bp=0.0)
+    assert r[-1] == pytest.approx(13.6 / 13.5 - 1)      # +0,74%, không phải -21,7%
