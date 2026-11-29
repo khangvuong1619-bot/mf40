@@ -42,3 +42,19 @@ def test_nguong_cau_hinh_hop_ly():
     n = doc_nguong("config/nguong.json")
     assert 0 < n["rui_ro_moi_lenh_pct"] <= 1.0   # luật: tối đa 1%/lệnh
     assert n["tran_lo_ngay_pct"] == 2.0
+
+
+from src.rui_ro import cho_phep_them_lenh
+
+
+def test_khoa_tong_rui_ro_4pct():
+    assert cho_phep_them_lenh([1.0, 1.0, 1.0], 1.0) is True      # đúng 4%
+    assert cho_phep_them_lenh([1.0, 1.0, 1.0, 1.0], 1.0) is False  # 5% > 4%
+    assert cho_phep_them_lenh([], 1.0) is True
+
+
+def test_khoa_tong_rui_ro_du_lieu_sai():
+    with pytest.raises(ValueError):
+        cho_phep_them_lenh([1.0], 0)
+    with pytest.raises(ValueError):
+        cho_phep_them_lenh([-1.0], 1.0)

@@ -43,3 +43,12 @@ def xac_suat_chay(p_thang: float, so_mang: int) -> float:
     if not 0.5 < p_thang < 1:
         raise ValueError("can p_thang trong (0,5; 1)")
     return ((1 - p_thang) / p_thang) ** so_mang
+
+
+def cho_phep_them_lenh(rui_ro_dang_mo_pct: list[float], rui_ro_moi_pct: float,
+                       tran_tong_pct: float = 4.0) -> bool:
+    """Khóa tổng rủi ro danh mục: tổng rủi ro (tại SL) của mọi lệnh đang mở + lệnh mới
+    không được vượt trần (mặc định 4% vốn). Cho phép thêm lệnh khi True."""
+    if rui_ro_moi_pct <= 0 or any(x < 0 for x in rui_ro_dang_mo_pct) or tran_tong_pct <= 0:
+        raise ValueError("rui ro phai la so duong, tran phai duong")
+    return sum(rui_ro_dang_mo_pct) + rui_ro_moi_pct <= tran_tong_pct + 1e-9
