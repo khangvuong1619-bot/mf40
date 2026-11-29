@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard kiem chung AI Trading Lab</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mut:#5d6672;--line:#e3e6ea;--acc:#2b5fd9;
+--loai:#b3261e;--bug:#7a3fb5;--mau:#6b7480;--rui:#8a6d00;--ok:#2b5fd9;--warn:#fff4d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12151a;--card:#1a1f26;--tx:#e8ebef;--mut:#9aa4b1;--line:#2a313b;--acc:#7ea3ff;
+--loai:#ff8a80;--bug:#c9a0ff;--mau:#9aa4b1;--rui:#e6c35c;--ok:#7ea3ff;--warn:#3a3217}}
+:root[data-theme=dark]{--bg:#12151a;--card:#1a1f26;--tx:#e8ebef;--mut:#9aa4b1;--line:#2a313b;--acc:#7ea3ff;--loai:#ff8a80;--bug:#c9a0ff;--mau:#9aa4b1;--rui:#e6c35c;--ok:#7ea3ff;--warn:#3a3217}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.banner{border-radius:12px;padding:10px 14px;margin-bottom:14px;background:var(--warn);border:1px solid var(--line);font-size:14px}
+.banner b{display:block}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.kpi{flex:1 1 150px;min-width:140px}.kpi .v{font-size:20px;font-weight:650}.kpi .l{color:var(--mut);font-size:12.5px}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--acc)}button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}th{color:var(--mut);font-weight:600;font-size:12.5px}
+.scroll{overflow-x:auto}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid currentColor}
+.LOAI{color:var(--loai)}.NGHI-BUG{color:var(--bug)}.CHUA-DU-MAU{color:var(--mau)}.TRONG-VUNG-MAY-RUI{color:var(--rui)}.CHUA-BI-LOAI{color:var(--ok)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;font-size:13px}
+.legend button{display:flex;align-items:center;gap:6px;padding:3px 9px;font-size:13px}
+.sw{width:18px;height:3px;border-radius:2px;display:inline-block}
+svg{width:100%;height:auto;display:block}.axis{stroke:var(--line)}.lbl{fill:var(--mut);font-size:11px}
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.limits div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}.limits b{display:block;font-size:18px}
+.note{color:var(--mut);font-size:13px}.drop{border:2px dashed var(--line);border-radius:12px;padding:12px;text-align:center;color:var(--mut)}
+.drop.on{border-color:var(--acc)}
+ul.why{margin:6px 0 0 18px;padding:0;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Dashboard kiểm chứng phương pháp</h1>
+<p class="sub">AI Trading Lab · chỉ DEMO · dữ liệu nằm trên máy bạn, không gửi đi đâu.</p>
+
+<div id="banner" class="banner"></div>
+
+<div class="card">
+  <h2>Nạp dữ liệu</h2>
+  <div class="row">
+    <label class="btn">Chọn file ket-qua.json<input id="file" type="file" accept=".json,application/json" hidden></label>
+    <button id="btnMau">Xem dữ liệu mẫu (tổng hợp)</button>
+    <button id="btnTheme" aria-pressed="false">Đổi sáng/tối</button>
+  </div>
+  <div id="drop" class="drop" style="margin-top:10px">hoặc kéo thả file <code>reports/ket-qua.json</code> vào đây</div>
+  <p class="note" style="margin:8px 0 0">Tạo file trên laptop: <code>python -m src.bao_cao_json data\XAUUSD_D1.csv data\USOIL_D1.csv data\BTCUSD_D1.csv</code></p>
+</div>
+
+<div id="app" hidden>
+  <div class="card"><div class="row" id="kpis"></div></div>
+  <div class="card"><h2>Giới hạn rủi ro (cứng, không đổi để đuổi mục tiêu)</h2><div class="limits" id="limits"></div></div>
+  <div class="card">
+    <h2>Chọn mã</h2><div class="tabs" id="tabs"></div>
+    <div class="scroll"><table id="tbl"><thead><tr>
+      <th>Phương pháp</th><th>Sharpe</th><th>Sharpe phí ×2</th><th>Sharpe nửa sau</th><th>MaxDD</th><th>Lãi</th><th>Lần vào</th><th>Nhãn</th>
+    </tr></thead><tbody></tbody></table></div>
+    <p class="note" id="mgline"></p>
+  </div>
+  <div class="card"><h2>Đường vốn (bản phí cơ sở)</h2><div id="chart"></div><div class="legend" id="legend"></div></div>
+  <div class="card"><h2>Cách đọc nhãn</h2>
+    <p class="note" style="margin-top:0">Không có nhãn "tốt". Nhãn tốt nhất chỉ là "CHƯA BỊ LOẠI".</p>
+    <ul class="why">
+      <li><span class="badge LOAI">LOAI</span> Sharpe nửa sau (phí gấp đôi) ≤ 0, hoặc không hơn mua-giữ về Sharpe và không giảm được MaxDD.</li>
+      <li><span class="badge NGHI-BUG">NGHI BUG</span> Sharpe &gt; 2 trên nến ngày: kiểm lỗi nhìn trước tương lai trước khi tin.</li>
+      <li><span class="badge CHUA-DU-MAU">CHUA DU MAU</span> dưới 30 lần vào lệnh: chưa kết luận được.</li>
+      <li><span class="badge TRONG-VUNG-MAY-RUI">TRONG VUNG MAY RUI</span> Sharpe không vượt ngưỡng mà một phương pháp ngẫu nhiên tốt nhất trong N lần thử cũng đạt được.</li>
+      <li><span class="badge CHUA-BI-LOAI">CHUA BI LOAI</span> qua các vòng sàng lọc này. <b>Chưa phải bằng chứng có lợi thế</b>: cần dữ liệu mới, Strategy Tester và demo.</li>
+    </ul>
+  </div>
+</div>
+<p class="note">Không phải lời khuyên đầu tư. Kết quả quá khứ không đảm bảo tương lai. Vàng, dầu, BTC với đòn bẩy rủi ro cao.</p>
+</div>
+<script id="mau" type="application/json">__MAU__</script>
+<script>
+const $=s=>document.querySelector(s);const MAU=JSON.parse($('#mau').textContent);
+const COL=['#2b5fd9','#d9822b','#8a3fb5','#1b9e77','#c2185b'];let D=null,SEL=null,HIDE=new Set();
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const pct=v=>(v*100).toFixed(1)+'%',f2=v=>Number(v).toFixed(2);
+function nhanCls(n){return String(n).replace(/ /g,'-')}
+function load(d){D=d;HIDE=new Set();SEL=Object.keys(d.ma)[0];render()}
+function render(){
+ const b=$('#banner');b.replaceChildren();
+ const t1=el('b',null,D.du_lieu_tong_hop?'DỮ LIỆU TỔNG HỢP: đây KHÔNG phải thị trường thật, chỉ để xem dashboard hoạt động.':'Dữ liệu từ file bạn nạp.');
+ b.append(t1,el('span',null,`Tạo lúc ${D.tao_luc} · phí giả định ${D.phi_bp} bp mỗi chiều · ${D.so_lan_thu} lần thử (phương pháp × mã). Chọn nhiều lần thử thì kết quả đẹp nhất dễ chỉ là may rủi.`));
+ $('#app').hidden=false;
+ const k=$('#kpis');k.replaceChildren();
+ [[D.so_lan_thu,'Số lần thử'],[Object.keys(D.ma).length,'Số mã'],[D.phi_bp+' bp','Phí mỗi chiều'],[D.gioi_han.rui_ro_moi_lenh_pct+'%','Rủi ro mỗi lệnh']].forEach(([v,l])=>{const c=el('div','kpi');c.append(el('div','v',v),el('div','l',l));k.append(c)});
+ const L=$('#limits');L.replaceChildren();
+ [['Mỗi lệnh',D.gioi_han.rui_ro_moi_lenh_pct],['Lỗ trong ngày',D.gioi_han.tran_lo_ngay_pct],['Lỗ trong tháng',D.gioi_han.tran_lo_thang_pct],['Tổng rủi ro đang mở',D.gioi_han.tran_tong_rui_ro_pct]].forEach(([l,v])=>{const d=el('div');d.append(el('b',null,v+'%'),el('span','note',l+' (tối đa)'));L.append(d)});
+ const T=$('#tabs');T.replaceChildren();
+ Object.keys(D.ma).forEach(m=>{const x=el('button',null,m);x.setAttribute('aria-pressed',m===SEL);x.onclick=()=>{SEL=m;HIDE=new Set();render()};T.append(x)});
+ const M=D.ma[SEL],tb=$('#tbl tbody');tb.replaceChildren();
+ M.phuong_phap.forEach(p=>{const r=el('tr');
+  [p.ten,f2(p.sharpe),f2(p.sharpe_gap_doi),f2(p.nua_sau),p.mdd.toFixed(1)+'%',pct(p.tong),p.so_lan_vao].forEach(x=>r.append(el('td',null,x)));
+  const td=el('td'),bd=el('span','badge '+nhanCls(p.nhan),p.nhan);td.append(bd);if(p.ly_do&&p.ly_do.length)bd.title=p.ly_do.join('; ');r.append(td);tb.append(r)});
+ const g=M.mua_giu;$('#mgline').textContent=`Mốc mua-giữ: Sharpe ${f2(g.sharpe)} · MaxDD ${g.mdd.toFixed(1)}% · lãi ${pct(g.tong)}. Dữ liệu ${M.so_nen} nến (~${M.nam} năm), ${M.tu} → ${M.den}. Ngưỡng may rủi Sharpe ≈ ${M.nguong_may_rui_sharpe} (tốt nhất trong ${D.so_lan_thu} lần thử nếu không có lợi thế thật). Rê chuột vào nhãn để xem lý do.`;
+ chart(M)}
+function chart(M){
+ const series=M.phuong_phap.map((p,i)=>({n:p.ten,c:COL[i%COL.length],d:p.duong_von,dash:''}));series.push({n:'Mua-giữ',c:'#6b7480',d:M.mua_giu.duong_von,dash:'5 4'});
+ const W=1000,H=320,P={l:46,r:12,t:10,b:22};const vis=series.filter(s=>!HIDE.has(s.n));
+ const all=vis.flatMap(s=>s.d),lo=Math.min(...all,1),hi=Math.max(...all,1.01);
+ const X=(i,n)=>P.l+i/(n-1)*(W-P.l-P.r),Y=v=>H-P.b-(v-lo)/(hi-lo)*(H-P.t-P.b);
+ const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg');s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ [0,.25,.5,.75,1].forEach(q=>{const v=lo+q*(hi-lo),y=Y(v);const l=document.createElementNS(ns,'line');l.setAttribute('x1',P.l);l.setAttribute('x2',W-P.r);l.setAttribute('y1',y);l.setAttribute('y2',y);l.setAttribute('class','axis');s.append(l);
+  const t=document.createElementNS(ns,'text');t.setAttribute('x',4);t.setAttribute('y',y+4);t.setAttribute('class','lbl');t.textContent=v.toFixed(2)+'×';s.append(t)});
+ vis.forEach(se=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',se.d.map((v,i)=>(i?'L':'M')+X(i,se.d.length).toFixed(1)+' '+Y(v).toFixed(1)).join(''));
+  p.setAttribute('fill','none');p.setAttribute('stroke',se.c);p.setAttribute('stroke-width','2');if(se.dash)p.setAttribute('stroke-dasharray',se.dash);s.append(p)});
+ const C=$('#chart');C.replaceChildren(s);
+ const Lg=$('#legend');Lg.replaceChildren();
+ series.forEach(se=>{const b=el('button');b.setAttribute('aria-pressed',!HIDE.has(se.n));const sw=el('span','sw');sw.style.background=se.c;b.append(sw,document.createTextNode(se.n));b.onclick=()=>{HIDE.has(se.n)?HIDE.delete(se.n):HIDE.add(se.n);chart(M)};Lg.append(b)})}
+$('#file').onchange=e=>readFile(e.target.files[0]);
+function readFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{load(JSON.parse(r.result))}catch(x){alert('File không hợp lệ: '+x.message)}};r.readAsText(f)}
+const dz=$('#drop');['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('on')}));
+dz.addEventListener('drop',e=>readFile(e.dataTransfer.files[0]));
+$('#btnMau').onclick=()=>load(MAU);
+$('#btnTheme').onclick=e=>{const r=document.documentElement,d=r.dataset.theme==='dark';r.dataset.theme=d?'light':'dark';e.target.setAttribute('aria-pressed',!d)};
+$('#banner').textContent='Chưa nạp dữ liệu. Bấm "Xem dữ liệu mẫu" để xem thử, hoặc chọn file ket-qua.json do máy bạn tạo.';
+</script>
+</body></html>
