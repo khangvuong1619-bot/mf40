@@ -1,3 +1,16 @@
+# CÁCH NHANH NHẤT: một lệnh PowerShell (khuyến nghị)
+
+Mở MT5, đăng nhập tài khoản **DEMO** (script tự dừng nếu không phải demo), rồi dán vào PowerShell:
+```
+git clone https://github.com/khangvuong1619-bot/mf40.git; cd mf40; git checkout claude/jolly-cray-ypidla; cd ai-trading-lab; powershell -ExecutionPolicy Bypass -File .\chay_tat_ca.ps1
+```
+Muốn Claude Code (đã cài) nhận xét kết quả luôn: thêm `-ChayClaude` vào cuối lệnh.
+Script tự: kiểm Python và cài thư viện, chạy test, xuất dữ liệu D1 của XAUUSD/USOIL/BTCUSD từ MT5 demo (chỉ đọc), backtest từng mã (phí gấp đôi tự chạy), biên dịch EA nếu tìm thấy MetaEditor, rồi ghi `reports\bao-cao-chay-may.md`. Nó **không đặt lệnh và không gắn EA lên chart**.
+
+Lưu ý trung thực: phần Python đã có test (có MT5 giả lập), còn `chay_tat_ca.ps1` và việc nối MT5 thật **chưa chạy thử trên Windows**. Nếu có lỗi, copy nguyên văn thông báo cho tôi. Tên mã khác nhau theo broker (ví dụ dầu có thể là `XTIUSD`); script thử các tên thay thế và dừng nếu không thấy.
+
+---
+
 # Prompt giao việc cho Claude Code chạy trên laptop Windows (làm trọn gói)
 
 ## Khởi động (bạn chỉ làm một lần, trong PowerShell)
