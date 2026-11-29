@@ -1,6 +1,6 @@
 import random
 import pytest
-from src.backtest_csv import chay, danh_gia, doc_csv, thong_ke
+from src.backtest_csv import chay, danh_gia, doc_csv, thong_ke, mua_giu
 
 
 def nen(n=800, seed=1, drift=0.0, vol=0.01):
@@ -80,3 +80,12 @@ def test_tin_hieu_het_thoat_o_gia_mo_khong_bi_tinh_nham_la_dinh_sl():
          bar(15, 15.1, 13.4, 13.5), bar(13.6, 13.7, 5.0, 6.0)]
     r = chay(b, sma_n=3, atr_n=2, he_so_atr=0.5, phi_bp=0.0)
     assert r[-1] == pytest.approx(13.6 / 13.5 - 1)      # +0,74%, không phải -21,7%
+
+
+def test_moc_mua_giu_khop_gia_dau_cuoi():
+    b = nen(n=50, seed=3)
+    r = mua_giu(b)
+    von = 1.0
+    for x_ in r:
+        von *= 1 + x_
+    assert von == pytest.approx(b[-1]["close"] / b[0]["close"])

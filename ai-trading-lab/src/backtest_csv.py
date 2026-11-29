@@ -89,6 +89,11 @@ def chay(bars: list[dict], sma_n=200, atr_n=20, he_so_atr=3.0, phi_bp=3.0) -> li
     return rets
 
 
+def mua_giu(bars: list[dict]) -> list[float]:
+    """Mốc so sánh: mua rồi giữ (lợi suất đóng cửa-đóng cửa, không phí)."""
+    return [0.0] + [bars[i]["close"] / bars[i - 1]["close"] - 1 for i in range(1, len(bars))]
+
+
 def thong_ke(rets: list[float]) -> tuple[float, float, float]:
     n = len(rets)
     mu = sum(rets) / n
@@ -128,3 +133,6 @@ if __name__ == "__main__":
               f"lai {k.tong_loi_nhuan:+.1%} | Sharpe {k.sharpe:.2f} | "
               f"MaxDD {k.max_dd_pct:.1f}% | Sharpe nua sau {k.nua_sau_sharpe:.2f}")
         print("   ->", k.ly_do)
+    t, sh, dd = thong_ke(mua_giu(bars))
+    print(f"MOC mua-giu | lai {t:+.1%} | Sharpe {sh:.2f} | MaxDD {dd:.1f}%  "
+          "(chien luoc phai hon hoac it nhat re hon ve rui ro so voi moc nay)")
