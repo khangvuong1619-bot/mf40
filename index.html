@@ -6,6 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Military 40+">
+<meta name="theme-color" content="#070b14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <title>MILITARY FITNESS 40+ PRO</title>
 <style>
   :root {
@@ -478,6 +482,157 @@
     opacity: 0; transform: translateY(15px); transition: all 0.25s; pointer-events: none;
   }
   .toast.show { opacity: 1; transform: translateY(0); }
+
+/* ================= THEME v3 (giao diện mới) ================= */
+:root {
+  --bg-main: #070b14; --bg-card: #0e1524; --bg-card-hover: #162036; --bg-panel: #0b1220;
+  --border: #1a2438; --border-bright: #2a3750;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background:
+    radial-gradient(900px 520px at 90% -8%, rgba(245,158,11,.11), transparent 60%),
+    radial-gradient(700px 420px at -10% 8%, rgba(56,189,248,.08), transparent 60%),
+    var(--bg-main);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 2px; }
+
+/* Header kính mờ, gọn */
+header {
+  background: rgba(7,11,20,.82);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+}
+.brand-badge { width: 38px; height: 38px; border-radius: 11px; font-size: 14px; }
+.brand-text h1 { font-size: 14.5px; letter-spacing: .5px; }
+.brand-text p { font-size: 11.5px; color: #fbbf24; }
+.btn-icon { min-height: 36px; padding: 6px 12px; font-size: 12px; border-radius: 999px; transition: background .15s, transform .1s; }
+.btn-icon:hover { background: var(--bg-card-hover); }
+.sync-pill { min-height: 36px; padding: 6px 12px; }
+#syncText { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Thẻ */
+.card {
+  border-radius: 20px; box-shadow: var(--shadow);
+  background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0) 60%), var(--bg-card);
+}
+.card-title { letter-spacing: .8px; }
+
+/* Tiến độ: vòng tròn lớn, số ở giữa */
+.progress-banner { padding: 18px 18px; gap: 14px; flex-wrap: nowrap; background:
+  linear-gradient(90deg, rgba(245,158,11,.10) 0%, rgba(16,185,129,.06) 100%); }
+.progress-info { min-width: 0; }
+.progress-info h2 { font-size: 16px; letter-spacing: .2px; }
+.progress-info p { line-height: 1.45; }
+.ring-wrap { position: relative; width: 88px; height: 88px; flex-shrink: 0; }
+.ring-wrap .ring { display: block; filter: drop-shadow(0 0 8px rgba(16,185,129,.25)); }
+.ring-wrap #progressRing { transition: stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1); }
+.ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.ring-center #progressPercent { font-size: 20px; font-weight: 900; color: var(--accent-gold); line-height: 1.05; }
+.ring-center #progressCount { font-size: 9.5px; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+
+/* Thẻ HÔM NAY: nổi bật, bấm là tập */
+.suggest-bar.hero {
+  padding: 16px 18px; gap: 12px; flex-wrap: wrap;
+  background: linear-gradient(135deg, rgba(16,185,129,.20), rgba(245,158,11,.10));
+  border-bottom: 1px solid rgba(16,185,129,.28);
+}
+.hero-text { flex: 1 1 220px; min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.4; }
+.hero-kicker { font-size: 11px; letter-spacing: 1.2px; color: var(--accent-emerald); font-weight: 900; margin-bottom: 3px; }
+.btn-hero {
+  background: linear-gradient(135deg, #34d399, #10b981); color: #04210f; border: none;
+  border-radius: 14px; padding: 12px 20px; min-height: 46px; font-size: 14px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(16,185,129,.35); transition: transform .1s, box-shadow .15s; flex: 0 0 auto;
+}
+.btn-hero:active { transform: scale(.97); box-shadow: 0 3px 10px rgba(16,185,129,.3); }
+
+/* Lịch ngày */
+.week-tab { transition: color .15s, background .15s; }
+.day-tile { border-radius: 14px; transition: transform .12s, border-color .15s, background .15s; }
+.day-tile:active { transform: scale(.96); }
+.day-tile.today .day-dow::after { content: " \2022"; color: var(--accent-gold); }
+.day-tile.completed { background: rgba(16,185,129,.07); }
+.day-num { letter-spacing: -.3px; }
+
+/* Danh sách bài tập */
+.workout-item { border-radius: 14px; transition: background .15s, border-color .15s, transform .1s; }
+.workout-item:hover { background: var(--bg-card-hover); }
+.workout-item:active { transform: scale(.99); }
+.btn-primary { border-radius: 14px; transition: transform .1s, box-shadow .15s; }
+.btn-primary:active { transform: scale(.97); }
+.btn-success { border-radius: 14px; }
+
+/* Bảng */
+tbody tr:hover td { background: rgba(255,255,255,.02); }
+
+/* Trình phát buổi tập */
+.player-modal { box-shadow: 0 30px 80px rgba(0,0,0,.65); border-radius: 22px; }
+.timer-display { font-size: 60px; text-shadow: 0 0 34px rgba(245,158,11,.28); }
+
+/* Đang tải dữ liệu: ẩn lịch mặc định, hiện khung chờ */
+.col-plan.is-loading .week-tabs,
+.col-plan.is-loading .days-grid,
+.col-plan.is-loading .day-detail { visibility: hidden; }
+.col-plan.is-loading .progress-banner,
+.col-plan.is-loading .suggest-bar { animation: mfPulse 1.4s ease-in-out infinite; }
+@keyframes mfPulse { 50% { opacity: .65; } }
+.col-plan.is-loading::after {
+  content: ""; display: block; height: 260px; margin: 14px;
+  border-radius: 14px; border: 1px solid var(--border);
+  background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.05) 40%, transparent 60%) var(--bg-panel);
+  background-size: 200% 100%; animation: mfShimmer 1.3s linear infinite;
+}
+@keyframes mfShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* Chuyển tab mượt */
+.view-section.active { animation: mfFade .28s ease both; }
+@keyframes mfFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Thanh tab */
+.nav-btn { display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+/* ===== Điện thoại: thanh tab dưới đáy, đầu trang gọn ===== */
+@media (max-width: 720px) {
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .nav-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; margin: 0; max-width: none; z-index: 60;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); gap: 6px;
+    background: rgba(7,11,20,.88); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+  }
+  .nav-btn {
+    flex-direction: column; gap: 2px; padding: 7px 4px; min-height: 54px; border-radius: 14px;
+    background: transparent; border-color: transparent; font-size: 10.5px; letter-spacing: .3px;
+  }
+  .nav-btn .ni { font-size: 21px; line-height: 1; }
+  .nav-btn.active { background: var(--accent-gold-bg); border-color: rgba(245,158,11,.45); }
+  .toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
+
+  .header-inner { gap: 8px; }
+  .header-actions { width: 100%; flex-wrap: nowrap; gap: 6px; }
+  .sync-pill { flex: 1 1 auto; min-width: 0; }
+  .btn-icon { flex: 0 0 auto; padding: 6px 10px; }
+  .container { padding: 12px 12px; }
+  .progress-banner { padding: 16px 14px; }
+  .ring-wrap, .ring-wrap .ring { width: 80px; height: 80px; }
+  .ring-center #progressPercent { font-size: 18px; }
+  .hero-text { flex-basis: 100%; }
+  .btn-hero { width: 100%; }
+  .day-detail-header > div[style*="display:flex"] { width: 100%; }
+  .day-detail-header .btn-primary { flex: 1 1 auto; }
+  .single-col .btn-primary { flex: 1 1 auto; }
+  .days-grid { scrollbar-width: none; }
+  .days-grid::-webkit-scrollbar { display: none; }
+}
 </style>
 </head>
 <body>
@@ -503,9 +658,9 @@
 </header>
 
 <div class="nav-bar">
-  <button class="nav-btn active" onclick="switchView('workout', this)">🏋️ LỊCH TẬP</button>
-  <button class="nav-btn" onclick="switchView('metrics', this)">📏 THỂ TRẠNG</button>
-  <button class="nav-btn" onclick="switchView('history', this)">📊 LỊCH SỬ</button>
+  <button class="nav-btn active" onclick="switchView('workout', this)"><span class="ni">🏋️</span><span class="nl">LỊCH TẬP</span></button>
+  <button class="nav-btn" onclick="switchView('metrics', this)"><span class="ni">📏</span><span class="nl">THỂ TRẠNG</span></button>
+  <button class="nav-btn" onclick="switchView('history', this)"><span class="ni">📊</span><span class="nl">LỊCH SỬ</span></button>
 </div>
 
 
@@ -514,7 +669,7 @@
     
     <section class="card col-sim" id="simSection">
       <div class="card-header">
-        <div class="card-title">🎯 Mô Phỏng Động Tác 60FPS</div>
+        <div class="card-title">🎯 Mô Phỏng Động Tác</div>
         <span id="animStatusLabel" style="font-size:11.5px; color:var(--accent-emerald); font-weight:700;">● Đang chạy</span>
       </div>
 
@@ -558,28 +713,32 @@
           <h2 id="cycleHeading">Chu Kỳ #1 • Lộ Trình Beginner 28 Ngày</h2>
           <p id="cycleSubHeading">Bắt đầu: -- • Cấp bậc: Tân Binh (Recruit)</p>
         </div>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <div style="text-align:right;">
-            <div style="font-size:21px; font-weight:900; color:var(--accent-gold);" id="progressPercent">0%</div>
-            <div style="font-size:11.5px; color:var(--text-dim);" id="progressCount">0/28 Ngày</div>
-          </div>
-          <svg width="46" height="46" viewBox="0 0 48 48">
-            <circle cx="24" cy="24" r="20" fill="none" stroke="#1e293b" stroke-width="5"/>
-            <circle id="progressRing" cx="24" cy="24" r="20" fill="none" stroke="#10b981" stroke-width="5"
+        <div class="ring-wrap">
+          <svg class="ring" width="88" height="88" viewBox="0 0 48 48">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="20" fill="none" stroke="#1a2438" stroke-width="4.5"/>
+            <circle id="progressRing" cx="24" cy="24" r="20" fill="none" stroke="url(#ringGrad)" stroke-width="4.5"
                     stroke-dasharray="125.6" stroke-dashoffset="125.6" stroke-linecap="round"
                     transform="rotate(-90 24 24)"/>
           </svg>
+          <div class="ring-center">
+            <div id="progressPercent">0%</div>
+            <div id="progressCount">0/28 Ngày</div>
+          </div>
         </div>
       </div>
 
-      <div class="suggest-bar">
-        <div>
-          <strong style="color:var(--accent-emerald);">⚡ Hôm nay:</strong>
-          <span id="suggestedText">Đang đồng bộ buổi tập tiếp theo...</span>
+      <div class="suggest-bar hero">
+        <div class="hero-text">
+          <div class="hero-kicker">⚡ HÔM NAY</div>
+          <div id="suggestedText">Đang đồng bộ buổi tập tiếp theo...</div>
         </div>
-        <button class="btn-icon" style="border-color:var(--accent-emerald); color:var(--accent-emerald);" onclick="jumpToSuggested()">Tới buổi tập ▸</button>
+        <button class="btn-hero" id="heroBtn" onclick="jumpToSuggested()">Tới buổi tập ▸</button>
       </div>
-
       <div class="week-tabs" id="weekTabs">
         <button class="week-tab active" onclick="selectWeek(1)">TUẦN 1<span>Làm quen</span></button>
         <button class="week-tab" onclick="selectWeek(2)">TUẦN 2<span>Ổn định</span></button>
@@ -1087,6 +1246,20 @@ let uiState = {
   sound: true
 };
 
+// Ngày tập tiếp theo = ngay sau ngày đã tập xa nhất (không quay về ngày bị bỏ sót ở tuần trước)
+function nextDayFrom(st) {
+  const done = (st && Array.isArray(st.completedDays)) ? st.completedDays : [];
+  if (!done.length) return 1;
+  return Math.min(28, Math.max.apply(null, done) + 1);
+}
+// Chưa có dữ liệu thật (từ máy hoặc từ Sheets) thì không vẽ lịch mặc định Tuần 1
+let hasData = false;
+function goToNextDay() {
+  const d = nextDayFrom(cloudState);
+  uiState.selectedDay = d;
+  uiState.selectedWeek = Math.ceil(d / 7);
+}
+
 function setSyncStatus(mode, text) {
   const dot = document.getElementById('syncDot');
   const lbl = document.getElementById('syncText');
@@ -1163,18 +1336,18 @@ async function syncFromCloud(isManual = false) {
       setSyncStatus('ok', '\u0110\u00e3 \u0111\u1ed3ng b\u1ed9 (' + res.serverTime.split(' ')[0] + ')');
       if (isManual) showToast('\u2713 \u0110\u00e3 c\u1eadp nh\u1eadt d\u1eef li\u1ec7u m\u1edbi nh\u1ea5t t\u1eeb Google Sheets');
 
-      if (!isManual && res.suggestedDay) {
-        uiState.selectedDay = res.suggestedDay;
-        uiState.selectedWeek = Math.ceil(res.suggestedDay / 7);
-      }
+      if (!isManual || !hasData) goToNextDay();
+      hasData = true;
       renderAllUI();
       maybeBackgroundBackup(res);
     }
   } catch (err) {
     const cached = safeGet(CACHE_KEY);
     if (cached) {
-      try { cloudState = JSON.parse(cached); renderAllUI(); } catch (e2) {}
+      try { cloudState = JSON.parse(cached); } catch (e2) {}
     }
+    if (!hasData) { hasData = true; goToNextDay(); }
+    renderAllUI();
     setSyncStatus('error', 'Ch\u1ebf \u0111\u1ed9 Offline (Ch\u1edd m\u1ea1ng)');
   } finally {
     syncInFlight = false;
@@ -1329,12 +1502,14 @@ function renderAthleteSVG(svgEl, exId, p) {
 
 
 
-let animTime = 0, lastTs = null;
+let animTime = 0, lastTs = null, lastDrawTs = 0;
 function animLoop(ts) {
   if (!lastTs) lastTs = ts;
   const dt = (ts - lastTs) / 1000;
   lastTs = ts;
   if (!uiState.paused && !playerState.paused) animTime += dt * uiState.speed;
+  if (document.hidden || ts - lastDrawTs < 32) { requestAnimationFrame(animLoop); return; }
+  lastDrawTs = ts;
 
   const cycle = (Math.sin(animTime * 2.4 - Math.PI / 2) + 1) / 2;
   const isExhaling = Math.cos(animTime * 2.4 - Math.PI / 2) < 0;
@@ -1411,7 +1586,7 @@ function renderAllUI() {
   else if (count >= 14) rank = 'Ti\u1ec3u \u0110\u1ed9i Tr\u01b0\u1edfng (Squad Leader)';
   else if (count >= 7) rank = 'Binh Nh\u1ea5t (Private First Class)';
 
-  document.getElementById('headerSubtitle').textContent = 'Chu k\u1ef3 #' + cloudState.currentCycle + ' \u2022 Beginner \u2022 ' + CURRENT_DEVICE;
+  document.getElementById('headerSubtitle').textContent = 'Chu k\u1ef3 #' + cloudState.currentCycle + ' \u2022 ' + count + '/28 ng\u00e0y';
   document.getElementById('cycleHeading').textContent = 'Chu K\u1ef3 #' + cloudState.currentCycle + ' \u2022 L\u1ed9 Tr\u00ecnh Beginner 28 Ng\u00e0y';
   document.getElementById('cycleSubHeading').textContent = 'B\u1eaft \u0111\u1ea7u: ' + (cloudState.cycleStartDate || 'H\u00f4m nay') + ' \u2022 C\u1ea5p b\u1eadc: ' + rank;
   document.getElementById('progressPercent').textContent = pct + '%';
@@ -1420,10 +1595,29 @@ function renderAllUI() {
   const ring = document.getElementById('progressRing');
   ring.style.strokeDashoffset = 125.6 - (pct / 100) * 125.6;
 
+  cloudState.suggestedDay = nextDayFrom(cloudState);
   const sugDay = SCHEDULE[cloudState.suggestedDay - 1];
   document.getElementById('suggestedText').textContent = sugDay
     ? ('Ng\u00e0y ' + sugDay.day + ' (' + sugDay.dow + ') \u2013 ' + sugDay.title)
     : '\u0110\u00e3 ho\u00e0n th\u00e0nh chu k\u1ef3!';
+
+  const heroBtn = document.getElementById('heroBtn');
+  if (heroBtn) {
+    if (sugDay && sugDay.type === 'train' && !cloudState.completedDays.includes(sugDay.day)) {
+      heroBtn.textContent = '\u25b6 B\u1eaeT \u0110\u1ea6U T\u1eacP';
+      heroBtn.onclick = () => { jumpToSuggested(); startWorkoutPlayer(sugDay.day); };
+    } else {
+      heroBtn.textContent = 'Xem bu\u1ed5i n\u00e0y \u25b8';
+      heroBtn.onclick = jumpToSuggested;
+    }
+  }
+
+  const planCol = document.querySelector('.col-plan');
+  if (planCol) planCol.classList.toggle('is-loading', !hasData);
+  if (!hasData) {
+    document.getElementById('suggestedText').textContent = '\u0110ang t\u1ea3i l\u1ecbch t\u1eadp c\u1ee7a b\u1ea1n...';
+    if (heroBtn) { heroBtn.textContent = '\u0110ang t\u1ea3i...'; heroBtn.onclick = null; }
+  }
 
   renderDaysGrid();
   renderDayDetail();
@@ -1463,7 +1657,7 @@ function renderDaysGrid() {
     const isDone = cloudState.completedDays.includes(d.day);
     const bClass = d.type === 'rest' ? 'badge-rest' : (d.type === 'test' ? 'badge-test' : 'badge-train');
     const bLbl = d.type === 'rest' ? 'NGH\u1ec8' : (d.type === 'test' ? 'TEST' : 'T\u1eacP');
-    return `<div class="day-tile ${isSel ? 'selected' : ''} ${isDone ? 'completed' : ''}" onclick="selectDay(${d.day})"><div class="day-dow">${d.dow}</div><div class="day-num">N${d.day}</div><span class="day-badge ${bClass}">${bLbl}</span></div>`;
+    return `<div class="day-tile ${isSel ? 'selected' : ''} ${isDone ? 'completed' : ''} ${d.day === cloudState.suggestedDay && !isDone ? 'today' : ''}" onclick="selectDay(${d.day})"><div class="day-dow">${d.dow}</div><div class="day-num">N${d.day}</div><span class="day-badge ${bClass}">${bLbl}</span></div>`;
   }).join('');
 }
 
@@ -1809,8 +2003,8 @@ document.getElementById('exChipsContainer').innerHTML = Object.values(EXERCISES)
     const st = JSON.parse(c);
     if (st && Array.isArray(st.completedDays)) {
       cloudState = st;
-      uiState.selectedDay = st.suggestedDay || 1;
-      uiState.selectedWeek = Math.ceil(uiState.selectedDay / 7);
+      hasData = true;
+      goToNextDay();
     }
   } catch (e) {}
 })();
