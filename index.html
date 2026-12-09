@@ -1105,15 +1105,19 @@ function showToast(msg) {
 const API_URL = 'https://script.google.com/macros/s/AKfycbz_IaA509fpKcOH-dl_1ay_-sOQa2UqJMAoXXLGbJXTwN0ahkjKeI6U38d46qXOt9M1/exec';
 
 // Gọi Apps Script bằng fetch (POST text/plain để tránh preflight CORS)
-function runServer(fnName, payload) {
+function runServer(fnName, payload, timeoutMs = 40000) {
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
   return fetch(API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify({ fn: fnName, payload: payload === undefined ? null : payload }),
-    redirect: 'follow'
+    redirect: 'follow',
+    signal: ctrl ? ctrl.signal : undefined
   })
   .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-  .then(j => { if (j && j.error) throw new Error(j.error); return j; });
+  .then(j => { if (j && j.error) throw new Error(j.error); return j; })
+  .finally(() => { if (timer) clearTimeout(timer); });
 }
 
 function enqueueOfflineAction(fnName, payload) {
@@ -1140,12 +1144,20 @@ async function flushOfflineQueue() {
   if (remaining.length === 0) showToast('\u2713 \u0110\u00e3 \u0111\u1ea9y b\u00f9 d\u1eef li\u1ec7u ngo\u1ea1i tuy\u1ebfn l\u00ean Google Sheets!');
 }
 
+let syncInFlight = false;
+let lastSyncOkAt = 0;
+const MIN_SYNC_GAP_MS = 60000;
+
 async function syncFromCloud(isManual = false) {
-  setSyncStatus('syncing', '\u0110ang \u0111\u1ed3ng b\u1ed9...');
+  if (syncInFlight) return;
+  if (!isManual && Date.now() - lastSyncOkAt < MIN_SYNC_GAP_MS) return;
+  syncInFlight = true;
+  setSyncStatus('syncing', '\u0110ang c\u1eadp nh\u1eadt...');
   try {
     await flushOfflineQueue();
-    const res = await runServer('getAppState');
+    const res = await runServer('getAppState', isManual ? { force: true } : null);
     if (res && res.ok) {
+      lastSyncOkAt = Date.now();
       cloudState = res;
       safeSet(CACHE_KEY, JSON.stringify(cloudState));
       setSyncStatus('ok', '\u0110\u00e3 \u0111\u1ed3ng b\u1ed9 (' + res.serverTime.split(' ')[0] + ')');
@@ -1156,6 +1168,7 @@ async function syncFromCloud(isManual = false) {
         uiState.selectedWeek = Math.ceil(res.suggestedDay / 7);
       }
       renderAllUI();
+      maybeBackgroundBackup(res);
     }
   } catch (err) {
     const cached = safeGet(CACHE_KEY);
@@ -1163,7 +1176,20 @@ async function syncFromCloud(isManual = false) {
       try { cloudState = JSON.parse(cached); renderAllUI(); } catch (e2) {}
     }
     setSyncStatus('error', 'Ch\u1ebf \u0111\u1ed9 Offline (Ch\u1edd m\u1ea1ng)');
+  } finally {
+    syncInFlight = false;
   }
+}
+
+// Sao lưu Drive mỗi ngày 1 lần, chạy nền, không bắt người dùng chờ
+function maybeBackgroundBackup(state) {
+  try {
+    if (!state || !state.needsBackup) return;
+    const today = new Date().toISOString().slice(0, 10);
+    if (safeGet('mf40_backup_req') === today) return;
+    safeSet('mf40_backup_req', today);
+    runServer('createDriveBackup', 'Auto-Daily', 90000).catch(() => { safeSet('mf40_backup_req', ''); });
+  } catch (e) {}
 }
 
 window.addEventListener('online', () => syncFromCloud(false));
@@ -1775,6 +1801,19 @@ document.getElementById('exChipsContainer').innerHTML = Object.values(EXERCISES)
   `<button class="ex-chip ${ex.id === uiState.activeExId ? 'active' : ''}" data-id="${ex.id}" onclick="selectExercisePreview('${ex.id}', false)">${ex.shortName}</button>`
 ).join('');
 
+// Hiện ngay dữ liệu lần trước (không phải chờ mạng), rồi đồng bộ nền
+(function bootFromCache() {
+  const c = safeGet(CACHE_KEY);
+  if (!c) return;
+  try {
+    const st = JSON.parse(c);
+    if (st && Array.isArray(st.completedDays)) {
+      cloudState = st;
+      uiState.selectedDay = st.suggestedDay || 1;
+      uiState.selectedWeek = Math.ceil(uiState.selectedDay / 7);
+    }
+  } catch (e) {}
+})();
 renderAllUI();
 requestAnimationFrame(animLoop);
 syncFromCloud(false);
